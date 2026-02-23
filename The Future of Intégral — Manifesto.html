@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<!-- saved from url=(0081)file:///Users/alexandrecorbasson/Claude%20Projects/AI%20transformation/index.html -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Future of Intégral — Manifesto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./The Future of Intégral — Manifesto_files/css2" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #F6F5F3;
+  --bg-white: #ffffff;
+  --bg-warm: #EFEEE9;
+  --text: #36454F;
+  --text-dark: #1a1a1a;
+  --text-muted: #708090;
+  --text-dim: #a3a3a3;
+  --accent: #6366F1;
+  --accent-light: rgba(99,102,241,0.07);
+  --accent-border: rgba(99,102,241,0.2);
+  --amber: #6366F1;
+  --orange: #4338CA;
+  --red: #DC2626;
+  --border: #E5E2DD;
+  --border-hover: #CCC8C1;
+  --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease: cubic-bezier(.165,.84,.44,1);
+  --tab-height: 56px;
+  --nav-height: 48px;
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 100px;
+}
+
+html { font-size: 18px; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow: hidden;
+  height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { color: var(--text-dark); font-weight: 700; line-height: 1.15; }
+h2 { font-size: clamp(1.4rem, 2.5vw, 1.75rem); letter-spacing: -0.025em; margin-bottom: 0.6rem; }
+
+/* ============================================
+   TOP BAR — Sections
+   ============================================ */
+.top-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--tab-height);
+  background: rgba(246,245,243,0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  z-index: 1000;
+  padding: 0 1.5rem;
+}
+
+.nav-logo {
+  position: absolute;
+  left: 1.5rem;
+  height: 30px;
+  width: auto;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.3s var(--ease);
+  white-space: nowrap;
+}
+
+.tab-btn:hover { color: var(--text-dark); background: rgba(0,0,0,0.03); }
+.tab-btn.active { color: var(--text-dark); background: var(--bg-white); box-shadow: var(--shadow-sm); font-weight: 600; }
+.tab-btn.visited { color: var(--text); }
+.tab-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* ============================================
+   SIDE ARROWS
+   ============================================ */
+.nav-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  width: 40px; height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s var(--ease);
+  color: var(--text);
+  z-index: 1000;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-arrow:hover { box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+.nav-arrow.disabled { opacity: 0; pointer-events: none; }
+.nav-arrow svg { width: 16px; height: 16px; }
+
+#nav-prev { left: 1.25rem; }
+#nav-next { right: 1.25rem; }
+
+/* ============================================
+   BOTTOM NAV — Dots + progress
+   ============================================ */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  z-index: 1000;
+}
+
+.nav-progress {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+.nav-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.nav-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: all 0.3s var(--ease);
+  cursor: pointer;
+}
+
+.nav-dot.active { background: var(--accent); width: 20px; border-radius: 3px; }
+.nav-dot.seen { background: var(--text-dim); }
+
+/* ============================================
+   SLIDES
+   ============================================ */
+.slide-viewport {
+  position: fixed;
+  top: var(--tab-height);
+  left: 0; right: 0;
+  bottom: var(--nav-height);
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+  padding: 2rem 4.5rem;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.slide-inner {
+  max-width: 820px;
+  width: 100%;
+}
+
+/* ============================================
+   COVER SLIDE
+   ============================================ */
+.cover {
+  text-align: left;
+}
+
+.cover-logo { height: 40px; margin-bottom: 2.5rem; }
+
+.cover-title {
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-dark);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.cover-desc {
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.65;
+  max-width: 560px;
+  margin-bottom: 2rem;
+}
+
+.cover-meta {
+  display: flex;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.cover-meta-item { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+.cover-meta-item strong { color: var(--text-dark); font-weight: 700; }
+
+/* ============================================
+   SECTION LABEL
+   ============================================ */
+.section-label {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid var(--accent-border);
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.75rem;
+}
+
+/* ============================================
+   CALLOUT
+   ============================================ */
+.callout {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--text-dark);
+  padding: 1rem 1.25rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 1rem;
+  color: var(--text-dark);
+  font-style: italic;
+  font-weight: 600;
+  margin: 1.25rem 0;
+  box-shadow: var(--shadow-xs);
+}
+
+/* ============================================
+   STAT CARDS
+   ============================================ */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.stat-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1rem;
+  box-shadow: var(--shadow-xs);
+  transition: all 0.3s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.stat-card:hover { box-shadow: var(--shadow-md); }
+.stat-card:hover::before { opacity: 1; }
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.02em;
+}
+
+.stat-text {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* ============================================
+   SQUEEZE — Horizontal
+   ============================================ */
+.squeeze {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.squeeze-force-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: all 0.3s var(--ease);
+}
+
+.squeeze-force-card:hover { box-shadow: var(--shadow-md); }
+
+.squeeze-force-title { font-weight: 700; color: var(--text-dark); font-size: 0.82rem; margin-bottom: 0.1rem; }
+.squeeze-force-names { font-size: 0.62rem; color: var(--text-dim); font-weight: 500; }
+
+.squeeze-force-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s var(--ease);
+}
+.squeeze-force-body.open { max-height: 200px; margin-top: 0.6rem; }
+.squeeze-force-body ul { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+.squeeze-force-body li { font-size: 0.72rem; color: var(--text); padding-left: 0.8rem; position: relative; line-height: 1.45; }
+.squeeze-force-body li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 3px; height: 3px; border-radius: 50%; background: var(--text-dim); }
+
+.squeeze-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0.75rem;
+}
+
+.squeeze-arrows {
+  display: flex;
+  gap: 1px;
+  color: var(--red);
+  opacity: 0.4;
+  margin: 0.25rem 0;
+}
+
+.squeeze-arrows svg { width: 14px; height: 14px; }
+
+.squeeze-center-card {
+  background: var(--bg-white);
+  border: 2px solid var(--text-dark);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  min-width: 140px;
+}
+
+.squeeze-center-name { font-weight: 800; font-size: 1rem; color: var(--text-dark); }
+.squeeze-center-desc { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.15rem; line-height: 1.35; }
+
+.squeeze-quote {
+  text-align: center;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: 1.25rem;
+  grid-column: 1 / 4;
+}
+
+/* ============================================
+   ANECDOTE
+   ============================================ */
+.anecdote-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-xs);
+  margin-top: 0.75rem;
+}
+
+.anecdote-card p + p { margin-top: 0.6rem; }
+.anecdote-card p { font-size: 0.88rem; }
+.highlight-line { color: var(--text-dark); font-weight: 700; font-style: italic; }
+
+.ext-quote {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: 0.6rem 0.85rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-top: 0.75rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.ext-quote p { font-size: 0.92rem; color: var(--text-dark); font-style: italic; font-weight: 500; line-height: 1.5; }
+.ext-quote cite { font-size: 0.72rem; color: var(--text-muted); font-style: normal; font-weight: 600; display: block; margin-top: 0.3rem; }
+
+/* ============================================
+   SCENARIO TIMELINE — Do Nothing
+   ============================================ */
+.scenario {
+  margin-top: 1rem;
+  position: relative;
+}
+
+.scenario-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(220,38,38,0.05);
+  border: 1px solid rgba(220,38,38,0.15);
+  border-radius: var(--radius-sm);
+}
+
+.scenario-header svg { width: 16px; height: 16px; color: var(--red); flex-shrink: 0; }
+
+.scenario-header-text {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--red);
+}
+
+.scenario-track {
+  display: flex;
+  gap: 0.65rem;
+  position: relative;
+}
+
+/* Connecting line behind cards */
+.scenario-track::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 2rem;
+  right: 2rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--amber), var(--orange), var(--red));
+  border-radius: 1px;
+  z-index: 0;
+}
+
+.scenario-step {
+  flex: 1;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--shadow-xs);
+  transition: all 0.3s var(--ease);
+  cursor: pointer;
+}
+
+.scenario-step:hover { box-shadow: var(--shadow-md); }
+
+.scenario-step::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.scenario-step:nth-child(1)::before { background: var(--amber); }
+.scenario-step:nth-child(2)::before { background: var(--orange); }
+.scenario-step:nth-child(3)::before { background: var(--red); }
+
+.scenario-step:nth-child(1):hover { border-color: var(--amber); }
+.scenario-step:nth-child(2):hover { border-color: var(--orange); }
+.scenario-step:nth-child(3):hover { border-color: var(--red); }
+
+.scenario-year {
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.scenario-step:nth-child(1) .scenario-year { color: var(--amber); }
+.scenario-step:nth-child(2) .scenario-year { color: var(--orange); }
+.scenario-step:nth-child(3) .scenario-year { color: var(--red); }
+
+.scenario-title { font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-top: 0.2rem; }
+
+.scenario-detail {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s var(--ease);
+}
+
+.scenario-detail.open { max-height: 250px; margin-top: 0.5rem; }
+.scenario-detail p { font-size: 0.75rem; color: var(--text); line-height: 1.5; }
+
+.scenario-warning {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.88rem;
+  color: var(--text-dark);
+  font-weight: 600;
+  margin-top: 1.25rem;
+  box-shadow: var(--shadow-xs);
+}
+
+/* ============================================
+   VISION — KPI TABLE
+   ============================================ */
+.kpi-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 1rem;
+  font-size: 0.78rem;
+}
+
+.kpi-table th {
+  text-align: left;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 0.5rem 0.75rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.kpi-table th:nth-child(2),
+.kpi-table th:nth-child(3) { text-align: right; }
+
+.kpi-table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.kpi-table td:first-child { font-weight: 600; color: var(--text-dark); }
+.kpi-table td:nth-child(2) { text-align: right; color: var(--text-muted); }
+.kpi-table td:nth-child(3) { text-align: right; font-weight: 700; color: var(--accent); }
+
+.kpi-table tr:last-child td { border-bottom: none; }
+
+.kpi-table-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.25rem 0;
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+/* ============================================
+   VISION — CHECKLIST
+   ============================================ */
+.check-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.check-icon {
+  width: 16px; height: 16px;
+  flex-shrink: 0;
+  color: #16a34a;
+  margin-top: 1px;
+}
+
+/* ============================================
+   VISION — GAP CARDS
+   ============================================ */
+.gap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.gap-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 0.75rem 0.85rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.gap-card-title { font-size: 0.78rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.2rem; }
+.gap-card-desc { font-size: 0.68rem; color: var(--text-muted); line-height: 1.4; }
+
+/* ============================================
+   VISION — COMPARISON (Prismo-style)
+   ============================================ */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  margin-top: 1rem;
+  align-items: stretch;
+}
+
+.compare-side {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.compare-side.future {
+  border-color: var(--accent-border);
+  border-width: 2px;
+  box-shadow: var(--shadow-md);
+}
+
+.compare-side-header {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.compare-side.today .compare-side-header { color: var(--text-muted); }
+.compare-side.future .compare-side-header { color: var(--accent); border-color: var(--accent-border); }
+
+.compare-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+
+.compare-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.compare-side.today .compare-list li { color: var(--text-muted); }
+.compare-side.future .compare-list li { color: var(--text); }
+
+.compare-list li svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px; }
+.compare-side.today .compare-list li svg { color: var(--text-dim); }
+.compare-side.future .compare-list li svg { color: var(--accent); }
+
+.compare-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.6rem;
+}
+
+.compare-vs-badge {
+  background: var(--text-dark);
+  color: #fff;
+  font-size: 0.55rem;
+  font-weight: 800;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.05em;
+}
+
+/* ============================================
+   VISION — ICP / BRIGHT FUTURE
+   ============================================ */
+.vision-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.vision-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.vision-card h3 { font-size: 0.85rem; margin-bottom: 0.35rem; }
+.vision-card p, .vision-card li { font-size: 0.75rem; color: var(--text); line-height: 1.5; }
+.vision-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; padding: 0; }
+.vision-card li { padding-left: 0.8rem; position: relative; }
+.vision-card li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+/* ============================================
+   INTEGRAL UMBRELLA BAR (Platform slide)
+   ============================================ */
+.integral-bar {
+  background: var(--text-dark);
+  border-radius: var(--radius);
+  padding: 0.6rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.integral-bar img { height: 22px; filter: brightness(0) invert(1); }
+.integral-bar span { color: #fff; font-weight: 800; font-size: 1rem; letter-spacing: -0.01em; }
+
+/* ============================================
+   PLAN → PROVE → SCALE
+   ============================================ */
+.pps-track {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 0;
+  margin-top: 0.75rem;
+}
+
+.pps-phase {
+  position: relative;
+}
+
+.pps-chevron {
+  background: var(--text-dark);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.45rem 1rem 0.45rem 1.2rem;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
+}
+
+.pps-phase:first-child .pps-chevron {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%);
+  border-radius: 4px 0 0 4px;
+}
+
+.pps-subtitle {
+  font-size: 0.72rem;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+
+.pps-body {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  margin-top: 0.4rem;
+  font-size: 0.68rem;
+  color: var(--text);
+  line-height: 1.5;
+  box-shadow: var(--shadow-xs);
+}
+
+.pps-body p + p { margin-top: 0.3rem; }
+.pps-body strong { color: var(--text-dark); }
+
+.pps-timeline {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ============================================
+   AGENTIC PIPELINE
+   ============================================ */
+.pipeline {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  margin-top: 0.5rem;
+  position: relative;
+}
+
+.pipeline-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.pipeline-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.5rem;
+  text-align: center;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.3s var(--ease);
+  box-shadow: var(--shadow-xs);
+  position: relative;
+  z-index: 1;
+}
+
+.pipeline-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.pipeline-card[data-stage="data"] { border-top-color: #3b82f6; }
+.pipeline-card[data-stage="ui"] { border-top-color: #06b6d4; }
+.pipeline-card[data-stage="skills"] { border-top-color: #7c3aed; }
+.pipeline-card[data-stage="production"] { border-top-color: var(--accent); }
+.pipeline-card[data-stage="results"] { border-top-color: #10b981; }
+
+.pipeline-label {
+  font-size: 0.58rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pipeline-card[data-stage="data"] .pipeline-label { color: #3b82f6; }
+.pipeline-card[data-stage="ui"] .pipeline-label { color: #06b6d4; }
+.pipeline-card[data-stage="skills"] .pipeline-label { color: #7c3aed; }
+.pipeline-card[data-stage="production"] .pipeline-label { color: var(--accent); }
+.pipeline-card[data-stage="results"] .pipeline-label { color: #10b981; }
+
+.pipeline-name { font-size: 0.72rem; font-weight: 700; color: var(--text-dark); margin-top: 0.1rem; }
+.pipeline-sub { font-size: 0.58rem; color: var(--text-muted); margin-top: 0.1rem; line-height: 1.3; }
+
+.pipeline-arrow {
+  display: flex;
+  align-items: center;
+  padding: 0 0.15rem;
+  color: var(--text-dim);
+  z-index: 0;
+  flex-shrink: 0;
+}
+
+.pipeline-arrow svg { width: 14px; height: 14px; }
+
+/* Human node above UI */
+.pipeline-human {
+  position: absolute;
+  top: -52px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.65rem;
+  text-align: center;
+  font-size: 0.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+
+.pipeline-human::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--accent);
+}
+
+/* Feedback loop */
+.pipeline-loop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: rgba(16,185,129,0.06);
+  border: 1px solid rgba(16,185,129,0.15);
+  border-radius: var(--radius-pill);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #10b981;
+}
+
+.pipeline-loop svg { width: 14px; height: 14px; }
+
+/* Pipeline detail panel */
+.pipeline-detail-panel {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.85rem;
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--text);
+  line-height: 1.5;
+  box-shadow: var(--shadow-xs);
+  display: none;
+}
+
+.pipeline-detail-panel.active { display: block; }
+.pipeline-detail-panel h4 { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.3rem; }
+
+/* ============================================
+   PLATFORM DIAGRAM
+   ============================================ */
+.platform {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.platform-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+.platform-pillar {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.35s var(--ease);
+  position: relative;
+  box-shadow: var(--shadow-xs);
+}
+
+.platform-pillar:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.platform-pillar::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  z-index: 1;
+}
+
+.platform-pillar[data-unit="learn"] { border-top: 3px solid #7c3aed; }
+.platform-pillar[data-unit="learn"]:hover { border-color: #7c3aed; }
+.platform-pillar[data-unit="learn"]::after { background: #7c3aed; }
+
+.platform-pillar[data-unit="build"] { border-top: 3px solid #06b6d4; }
+.platform-pillar[data-unit="build"]:hover { border-color: #06b6d4; }
+.platform-pillar[data-unit="build"]::after { background: #06b6d4; }
+
+.platform-pillar[data-unit="grow"] { border-top: 3px solid var(--red); }
+.platform-pillar[data-unit="grow"]:hover { border-color: var(--red); }
+.platform-pillar[data-unit="grow"]::after { background: var(--red); }
+
+.pillar-action {
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.1rem;
+}
+
+.platform-pillar[data-unit="learn"] .pillar-action { color: #7c3aed; }
+.platform-pillar[data-unit="build"] .pillar-action { color: #06b6d4; }
+.platform-pillar[data-unit="grow"] .pillar-action { color: var(--red); }
+
+.pillar-brand { font-size: 0.92rem; font-weight: 700; color: var(--text-dark); }
+.pillar-desc { font-size: 0.68rem; color: var(--text-muted); margin-top: 0.2rem; line-height: 1.35; }
+
+.pillar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.pillar-tag {
+  font-size: 0.52rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.pillar-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s var(--ease);
+  text-align: left;
+}
+
+.pillar-detail.open { max-height: 120px; margin-top: 0.5rem; }
+.pillar-detail p { font-size: 0.7rem; color: var(--text); line-height: 1.45; }
+
+/* Brain Bar */
+.brain-bar {
+  margin-top: 20px;
+  background: var(--text-dark);
+  border-radius: var(--radius);
+  padding: 0.85rem 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s var(--ease);
+  box-shadow: var(--shadow-md);
+}
+
+.brain-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(99,102,241,0.15), transparent 70%);
+  animation: brainPulse 4s ease-in-out infinite;
+}
+
+@keyframes brainPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.brain-bar:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+
+.brain-bar-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.brain-bar-title svg { width: 18px; height: 18px; }
+
+.brain-bar-desc {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.6);
+  font-style: italic;
+  margin-top: 0.2rem;
+  position: relative;
+}
+
+.brain-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s var(--ease);
+  position: relative;
+}
+
+.brain-detail.open { max-height: 200px; margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px solid rgba(255,255,255,0.1); }
+
+.brain-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.brain-detail-col h4 { font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.5); margin-bottom: 0.25rem; }
+.brain-detail-col p { font-size: 0.65rem; color: rgba(255,255,255,0.75); line-height: 1.45; }
+
+.brain-detail-footer { font-size: 0.68rem; color: var(--accent); font-weight: 600; margin-top: 0.5rem; text-align: center; }
+
+/* Connector pulse animation */
+@keyframes dataPulse {
+  0% { height: 0; opacity: 0; }
+  50% { height: 20px; opacity: 1; }
+  100% { height: 20px; opacity: 0; }
+}
+
+.platform-pillar::after {
+  animation: dataPulse 3s ease-in-out infinite;
+}
+
+.platform-pillar[data-unit="build"]::after { animation-delay: 0.5s; }
+.platform-pillar[data-unit="grow"]::after { animation-delay: 1s; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .tab-btn .tab-label { display: none; }
+  .stat-grid { grid-template-columns: 1fr; }
+  .squeeze { grid-template-columns: 1fr; }
+  .squeeze-center { flex-direction: row; padding: 0.5rem 0; }
+  .scenario-track { flex-direction: column; }
+  .scenario-track::before { display: none; }
+  .slide { padding: 1.5rem 3.5rem; }
+  .compare { grid-template-columns: 1fr; }
+  .compare-vs { padding: 0.5rem 0; }
+  .gap-grid { grid-template-columns: 1fr 1fr; }
+  .check-list { grid-template-columns: 1fr; }
+  .vision-cols { grid-template-columns: 1fr; }
+  .platform-pillars { grid-template-columns: 1fr; }
+  .platform-pillar::after { display: none; }
+  .brain-detail-grid { grid-template-columns: 1fr; }
+  .pps-track { grid-template-columns: 1fr; }
+  .pipeline { flex-direction: column; padding-top: 0 !important; }
+  .pipeline-arrow { transform: rotate(90deg); padding: 0.25rem 0; }
+  .pipeline-human { position: static; transform: none; margin-bottom: 0.5rem; }
+  #nav-prev { left: 0.5rem; }
+  #nav-next { right: 0.5rem; }
+  .nav-arrow { width: 32px; height: 32px; }
+  .cover-title { font-size: 1.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide { transition: none; }
+  * { transition-duration: 0s !important; }
+}
+
+/* ============================================
+   BRAIN DEMO — Slack Interface
+   ============================================ */
+.brain-scenarios {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+.brain-scenario {
+  background: var(--bg-white);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.5rem;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+  text-align: center;
+}
+.brain-scenario:hover { border-color: var(--border-hover); box-shadow: var(--shadow-sm); }
+.brain-scenario.bs-active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+.brain-scenario.bs-done { position: relative; }
+.brain-scenario.bs-done::after { content: '✓'; position: absolute; top: 4px; right: 6px; color: #16a34a; font-weight: 800; font-size: 0.6rem; }
+.bs-label { font-size: 0.52rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+.bs-title { font-size: 0.72rem; font-weight: 700; color: var(--text-dark); margin-top: 0.1rem; line-height: 1.2; }
+.bs-desc { font-size: 0.52rem; color: var(--text-muted); margin-top: 0.08rem; line-height: 1.3; }
+
+/* Slack container */
+.slack {
+  display: flex;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid #2e2e2e;
+  background: #1a1d21;
+  height: clamp(300px, calc(100vh - 300px), 480px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+}
+.slack-side {
+  width: 170px;
+  background: #19171D;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  padding: 0.5rem 0;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+.slack-side-title { color: #fff; font-weight: 800; font-size: 0.68rem; padding: 0.2rem 0.65rem 0.4rem; letter-spacing: -0.01em; }
+.slack-side-section { font-size: 0.48rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.35); padding: 0.4rem 0.65rem 0.15rem; }
+.slack-ch {
+  display: flex; align-items: center; gap: 0.3rem;
+  padding: 0.15rem 0.65rem; font-size: 0.58rem;
+  color: rgba(255,255,255,0.5); cursor: pointer; transition: all 0.15s;
+}
+.slack-ch:hover { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.8); }
+.slack-ch.ch-active { background: rgba(99,102,241,0.2); color: #fff; font-weight: 600; }
+.slack-ch-hash { opacity: 0.4; font-size: 0.5rem; }
+.slack-ch-dot { width: 5px; height: 5px; border-radius: 50%; background: #6366F1; margin-left: auto; flex-shrink: 0; }
+
+.slack-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.slack-hdr { padding: 0.4rem 0.65rem; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+.slack-hdr-ch { color: #fff; font-weight: 700; font-size: 0.7rem; }
+.slack-hdr-desc { color: rgba(255,255,255,0.35); font-size: 0.52rem; }
+
+.slack-chat { flex: 1; overflow-y: auto; padding: 0.4rem 0.65rem; scroll-behavior: smooth; }
+.slack-chat::-webkit-scrollbar { width: 4px; }
+.slack-chat::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+.slack-input-bar { padding: 0.3rem 0.65rem; border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; }
+.slack-input-fake { background: #222529; border: 1px solid rgba(255,255,255,0.1); border-radius: 5px; padding: 0.3rem 0.5rem; font-size: 0.55rem; color: rgba(255,255,255,0.2); }
+
+/* Messages */
+.slack-msg { margin-bottom: 0.5rem; animation: slackIn 0.2s ease-out; }
+@keyframes slackIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+.slack-msg-hd { display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.15rem; }
+.slack-av { width: 24px; height: 24px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; font-weight: 700; color: #fff; flex-shrink: 0; }
+.slack-av.av-brain { background: linear-gradient(135deg, #6366F1, #8B5CF6); }
+.slack-av.av-human { background: #2563EB; }
+.slack-av.av-system { background: #D97706; }
+.slack-av.av-int { background: #16a34a; }
+.slack-msg-who { color: #fff; font-weight: 700; font-size: 0.62rem; }
+.slack-msg-role { color: rgba(255,255,255,0.3); font-size: 0.5rem; }
+.slack-msg-time { color: rgba(255,255,255,0.2); font-size: 0.48rem; margin-left: auto; }
+
+.slack-msg-body { margin-left: 32px; color: #D1D2D3; font-size: 0.62rem; line-height: 1.5; }
+.slack-msg-body p { margin-bottom: 0.25rem; }
+.slack-msg-body p:last-child { margin-bottom: 0; }
+.slack-msg-body strong { color: #fff; }
+
+/* Data cards in messages */
+.sdata { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 5px; padding: 0.4rem 0.5rem; margin: 0.25rem 0; font-size: 0.55rem; line-height: 1.45; }
+.sdata-title { font-weight: 700; color: #fff; margin-bottom: 0.2rem; font-size: 0.58rem; }
+.sdata-row { display: flex; justify-content: space-between; padding: 0.08rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.sdata-row:last-child { border-bottom: none; }
+.sdata-k { color: rgba(255,255,255,0.55); }
+.sdata-v { color: #fff; font-weight: 600; }
+.sdata-v.good { color: #10B981; }
+.sdata-v.warn { color: #F59E0B; }
+.sdata-v.bad { color: #EF4444; }
+
+/* Source badges */
+.slack-badges { display: flex; flex-wrap: wrap; gap: 0.2rem; margin-top: 0.2rem; margin-left: 32px; align-items: center; }
+.sbadge { font-size: 0.42rem; font-weight: 700; padding: 0.08rem 0.35rem; border-radius: 3px; letter-spacing: 0.01em; }
+.sbadge-hubspot, .sbadge-crm { background: rgba(255,122,89,0.15); color: #FF7A59; }
+.sbadge-google, .sbadge-analytics, .sbadge-drive { background: rgba(66,133,244,0.15); color: #4285F4; }
+.sbadge-sc { background: rgba(16,185,129,0.15); color: #10B981; }
+.sbadge-bamboo { background: rgba(167,139,250,0.15); color: #A78BFA; }
+.sbadge-qb { background: rgba(6,182,212,0.15); color: #06B6D4; }
+.sbadge-clickup { background: rgba(123,104,238,0.15); color: #7B68EE; }
+.sbadge-wp { background: rgba(33,117,155,0.2); color: #3DA1CC; }
+.sbadge-brain, .sbadge-agent { background: rgba(129,140,248,0.15); color: #818CF8; }
+.sbadge-human { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); }
+.sbadge-meta { background: rgba(24,119,242,0.15); color: #1877F2; }
+.sbadge-slack { background: rgba(224,30,90,0.12); color: #E01E5A; }
+.sbadge-ahrefs { background: rgba(255,140,0,0.15); color: #FF8C00; }
+.sbadge-history { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); }
+.sbadge-qbr { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); }
+
+/* Confidence */
+.sconf { font-size: 0.45rem; font-weight: 600; padding: 0.08rem 0.35rem; border-radius: 3px; margin-left: 0.15rem; }
+.sconf-high { background: rgba(16,185,129,0.15); color: #10B981; }
+.sconf-med { background: rgba(245,158,11,0.15); color: #F59E0B; }
+
+/* Typing */
+.slack-typing { display: flex; align-items: center; gap: 0.25rem; margin-left: 32px; padding: 0.25rem 0; }
+.typing-dots { display: flex; gap: 2px; }
+.typing-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.35); animation: tBounce 1.4s infinite ease-in-out; }
+.typing-dot:nth-child(2) { animation-delay: 0.16s; }
+.typing-dot:nth-child(3) { animation-delay: 0.32s; }
+@keyframes tBounce { 0%,80%,100% { transform: scale(0.7); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+.typing-lbl { font-size: 0.48rem; color: rgba(255,255,255,0.3); font-style: italic; }
+
+/* Player controls */
+.brain-player { display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin-top: 0.35rem; }
+.bp-btn { background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-pill); width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s var(--ease); color: var(--text); }
+.bp-btn:hover { box-shadow: var(--shadow-sm); border-color: var(--border-hover); }
+.bp-btn.bp-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bp-btn.bp-primary:hover { background: #4F46E5; }
+.bp-btn svg { width: 12px; height: 12px; }
+.bp-progress { font-size: 0.55rem; color: var(--text-muted); font-weight: 600; min-width: 75px; text-align: center; }
+
+/* Brain demo closing stats */
+.brain-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 0.75rem; }
+.brain-stat-card { background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem 0.75rem; box-shadow: var(--shadow-xs); text-align: center; }
+.brain-stat-value { font-size: 1.3rem; font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 0.2rem; }
+.brain-stat-context { font-size: 0.65rem; color: var(--text-dark); font-weight: 600; margin-bottom: 0.15rem; }
+.brain-stat-detail { font-size: 0.55rem; color: var(--text-muted); line-height: 1.35; }
+
+/* Responsive overrides for brain demo */
+@media (max-width: 768px) {
+  .brain-scenarios { grid-template-columns: repeat(2, 1fr); }
+  .slack-side { display: none; }
+  .slack { height: clamp(250px, calc(100vh - 320px), 400px); }
+  .brain-stats { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     TOP BAR
+     ============================================ -->
+<nav class="top-bar">
+  <img src="./The Future of Intégral — Manifesto_files/logo-integral (7).webp" alt="Intégral" class="nav-logo">
+  <button class="tab-btn visited" data-section="0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path></svg>
+    <span class="tab-label">Intro</span>
+  </button>
+  <button class="tab-btn visited" data-section="1">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+    <span class="tab-label">Context</span>
+  </button>
+  <button class="tab-btn visited" data-section="2">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+    <span class="tab-label">Vision</span>
+  </button>
+  <button class="tab-btn visited active" data-section="3">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"></path></svg>
+    <span class="tab-label">The Brain</span>
+  </button>
+  <button class="tab-btn visited" data-section="4">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+    <span class="tab-label">Workshop</span>
+  </button>
+  <button class="tab-btn" data-section="5">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path></svg>
+    <span class="tab-label">Next Steps</span>
+  </button>
+  <button class="tab-btn" data-section="6">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+    <span class="tab-label">Tracker</span>
+  </button>
+</nav>
+
+<!-- ============================================
+     SLIDE VIEWPORT
+     ============================================ -->
+<div class="slide-viewport">
+
+  <!-- ====== INTRO / COVER ====== -->
+  <div class="slide" data-section="0" data-sub="0" style="">
+    <div class="slide-inner cover">
+      <img src="./The Future of Intégral — Manifesto_files/logo-integral (7).webp" alt="Intégral" class="cover-logo">
+      <h1 class="cover-title">The Future of Intégral<br>in an AI World</h1>
+      <p class="cover-desc">We've built Intégral to $8.8M, 70 people, and 2,000+ clients. But AI is rewriting the rules — and no operating system has a playbook for what comes next. This offsite is about building the map.</p>
+      <div class="cover-meta">
+        <span class="cover-meta-item"><strong>Intégral</strong> Leadership Offsite</span>
+        <span class="cover-meta-item"><strong>March 2026</strong> Montreal</span>
+        <span class="cover-meta-item"><strong>Confidential</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== CONTEXT 1: Why We're Here ====== -->
+  <div class="slide" data-section="1" data-sub="0" style="">
+    <div class="slide-inner">
+      <span class="section-label">Why We're Here</span>
+      <h2>EOS has been our guiding operating system</h2>
+      <p style="font-size:0.9rem;">Rocks, scorecards, L10s, right people right seats — these are the disciplines that built Intégral to $8.8M in revenue with 70 people, 2,000+ clients, and 60% recurring revenue. We're not abandoning any of that.</p>
+      <p style="margin-top:0.6rem;font-size:0.9rem;">But EOS was designed for a pre-AI world. It assumes humans do the work and the system keeps them accountable. We are now entering a world where AI does a significant share of the work and humans direct it. EOS doesn't have a playbook for this. No one does.</p>
+      <div class="ext-quote">
+        <p>"AI won't replace humans — but humans with AI will replace humans without AI."</p>
+        <cite>— Karim Lakhani, Harvard Business School · Harvard Business Review, 2023</cite>
+      </div>
+      <p style="font-size:0.9rem;">We are in uncharted waters, and this offsite is about building the map — enhancing our operating discipline with a strategic direction that EOS alone can't provide.</p>
+    </div>
+  </div>
+
+  <!-- ====== CONTEXT 2: Market Shift ====== -->
+  <div class="slide" data-section="1" data-sub="1">
+    <div class="slide-inner">
+      <span class="section-label">The Market Shift</span>
+      <h2>The ground beneath the agency model is shifting</h2>
+      <p style="font-size:0.9rem;">Client expectations are changing faster than agencies are adapting. These shifts are structural, not cyclical.</p>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number" data-count="7.7" data-suffix="%">0%</div>
+          <div class="stat-label">CMO budgets as % of revenue — the lowest in a decade. Every dollar of agency spend is being scrutinized. <span style="font-size:0.6rem;color:var(--text-dim);">Source: Gartner CMO Spend Survey 2024</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="74" data-suffix="%">0%</div>
+          <div class="stat-label">Of companies stuck in AI pilot mode — they want partners who can take them to production. <span style="font-size:0.6rem;color:var(--text-dim);">Source: Gartner 2024</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="25" data-suffix="%">0%</div>
+          <div class="stat-label">Drop in traditional search volume predicted by 2026 due to AI chatbots and answer engines. Organic CTR drops 61% on queries with AI Overviews. <span style="font-size:0.6rem;color:var(--text-dim);">Source: Gartner 2024 / Seer Interactive 2025</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="30" data-suffix="%">0%</div>
+          <div class="stat-label">Lower publisher revenue per impression without third-party cookies — even with Google's Privacy Sandbox replacement. The signal loss is real. <span style="font-size:0.6rem;color:var(--text-dim);">Source: UK CMA 2025</span></div>
+        </div>
+      </div>
+      <div class="ext-quote">
+        <p>"Search itself will continue to change profoundly. We are going to be able to tackle more complex questions than ever before."</p>
+        <cite>— Sundar Pichai, CEO of Google · NYT DealBook Summit, December 2024</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== CONTEXT 3: Competitive Squeeze ====== -->
+  <div class="slide" data-section="1" data-sub="2">
+    <div class="slide-inner">
+      <span class="section-label">The Competitive Squeeze</span>
+      <h2>Both sides are closing in</h2>
+      <p style="font-size:0.9rem;">Intégral sits in the mid-market — between freelancers and global holding companies. Both sides are closing in.</p>
+      <div class="squeeze">
+        <div>
+          <div class="squeeze-force-card" onclick="toggleSqueezeDetails(this)">
+            <div class="squeeze-force-title">Holding Companies</div>
+            <div class="squeeze-force-names">Publicis → Moov AI · WPP · Cossette · lg2</div>
+            <div class="squeeze-force-body">
+              <ul>
+                <li>Publicis acquired Moov AI. WPP is restructuring around AI-first delivery.</li>
+                <li>Cossette and lg2 have the budgets to hire entire AI teams overnight.</li>
+                <li>They're slower than us, but they're moving.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="squeeze-center">
+          <div class="squeeze-arrows">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"></path></svg>
+          </div>
+          <div class="squeeze-center-card">
+            <div class="squeeze-center-name">Intégral</div>
+            <div class="squeeze-center-desc">Too big to be nimble.<br>Too small for holding company resources.</div>
+          </div>
+          <div class="squeeze-arrows" style="transform:scaleX(-1);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"></path></svg>
+          </div>
+        </div>
+        <div>
+          <div class="squeeze-force-card" onclick="toggleSqueezeDetails(this)">
+            <div class="squeeze-force-title">AI-Powered Solopreneurs</div>
+            <div class="squeeze-force-names">Claude + automations + $50/month in tools</div>
+            <div class="squeeze-force-body">
+              <ul>
+                <li>A freelance SEO consultant with $50/month in AI tools can produce output dangerously close to a full agency team.</li>
+                <li>They're faster, cheaper, zero overhead.</li>
+                <li>Every month, their tools get better.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="ext-quote" style="grid-column:1/4;">
+          <p>"We are a service business, with the best data, technology and AI capabilities — I mean product and platform — which is exactly what our clients need."</p>
+          <cite>— Arthur Sadoun, CEO of Publicis Groupe · MM+M Interview, 2025</cite>
+        </div>
+      </div>
+      <div class="anecdote-card" style="margin-top:1rem;">
+        <p><strong>The Horizon Signal —</strong> Horizon Media wanted to acquire us. We said no. But the reason they wanted us is precisely because we have something they don't — <strong>the agility to actually implement AI</strong>, not just talk about it.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== CONTEXT 4: What Happens If We Do Nothing ====== -->
+  <div class="slide" data-section="1" data-sub="3">
+    <div class="slide-inner">
+      <span class="section-label">What Happens If We Do Nothing?</span>
+      <h2>This is not an overnight extinction event. It's a slow squeeze.</h2>
+
+      <div class="scenario">
+        <div class="scenario-header">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+          <span class="scenario-header-text">Scenario — 3-Year Degradation If We Stand Still</span>
+        </div>
+
+        <div class="scenario-track">
+          <div class="scenario-step" onclick="toggleScenario(this)">
+            <span class="scenario-year">Year 1</span>
+            <div class="scenario-title">Margin erosion</div>
+            <div class="scenario-detail">
+              <p>AI-powered freelancers undercut us. Clients start asking why they're paying agency rates for work a solopreneur can deliver. The $15K/head model gets harder to sustain. Margins slip from 12% to single digits.</p>
+            </div>
+          </div>
+          <div class="scenario-step" onclick="toggleScenario(this)">
+            <span class="scenario-year">Year 2</span>
+            <div class="scenario-title">Talent flight</div>
+            <div class="scenario-detail">
+              <p>Our best people — the AI-proficient ones — leave because they can earn more independently or at companies that have figured this out. We're left with methodology executors who can't leave. Quality drops. Retention slips.</p>
+            </div>
+          </div>
+          <div class="scenario-step" onclick="toggleScenario(this)">
+            <span class="scenario-year">Year 3</span>
+            <div class="scenario-title">Slow fade to irrelevance</div>
+            <div class="scenario-detail">
+              <p>Without AI-native talent or margin to invest, we become a commodity. Clients see no difference between us and cheaper alternatives. The brand erodes. The pipeline dries up. We shrink, not in a dramatic collapse — but in the worst way: slowly, quietly, until it's too late to reverse.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario-warning">"We have 18–24 months where our agility advantage still means something. After that, the window closes."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== VISION 1: Ambition ====== -->
+  <div class="slide" data-section="2" data-sub="0" style="">
+    <div class="slide-inner">
+      <span class="section-label">Ambition</span>
+      <h2>The most AI-proficient marketing agency in Canada</h2>
+      <p style="font-size:0.9rem;">This is not about being the biggest. It's about being the smartest — and becoming our clients' unfair advantage. We don't just execute marketing. We supercharge it.</p>
+      <div class="callout">"Augment high-quality, decisive humans with AI tools that allow them to 10x their clients' performance. By 10x-ing client performance, we 10x our own."</div>
+      <p style="font-size:0.88rem;">This unlocks more revenue (ideally more recurring), more margin (because we deliver more value with less friction), and a fundamentally stronger business.</p>
+      <div class="ext-quote">
+        <p>"AI will augment human creativity. It will help us come up with ideas. It is not going to replace human beings as the ultimate judge for those ideas."</p>
+        <cite>— Mark Read, CEO of WPP · Fortune Interview, 2024</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== VISION 2: 5-Year Targets ====== -->
+  <div class="slide" data-section="2" data-sub="1">
+    <div class="slide-inner">
+      <span class="section-label">5-Year Targets</span>
+      <h2>The numbers that turn ambition into accountability</h2>
+      <p style="font-size:0.82rem;margin-bottom:0.5rem;">Fewer, better people. Higher revenue per head. More recurring, more diversified, and dramatically more profitable. These become our EOS 5-year picture.</p>
+      <div class="kpi-table-card">
+        <table class="kpi-table">
+          <thead><tr><th>Metric</th><th>Today (2025)</th><th>Target (2030)</th></tr></thead>
+          <tbody>
+            <tr><td>Revenue</td><td>$8.8M</td><td>$18M+</td></tr>
+            <tr><td>EBITDA Margin</td><td>12%</td><td>25%+</td></tr>
+            <tr><td>Revenue Outside QC</td><td>~16%</td><td>35%+</td></tr>
+            <tr><td>Recurring Revenue</td><td>60%</td><td>80%+</td></tr>
+            <tr><td>Team Size</td><td>~70</td><td>40–50</td></tr>
+            <tr><td>Revenue / Head</td><td>~$125K</td><td>$400K+</td></tr>
+            <tr><td>Locations</td><td>2</td><td>4</td></tr>
+            <tr><td>eNPS</td><td>35</td><td>70+</td></tr>
+            <tr><td>Min Client Engagement</td><td>~$5K/yr</td><td>$25K+/yr</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== VISION 3: Platform ====== -->
+  <div class="slide" data-section="2" data-sub="2">
+    <div class="slide-inner" style="max-width:900px;">
+      <span class="section-label">The Platform</span>
+      <h2>A full-service B2B transformation platform built to win in the AI era</h2>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.5rem;">70+ experts. 3 businesses. One accountable partner &amp; growth engine.</p>
+      <div class="platform">
+        <div class="integral-bar">
+          <span>Intégral</span>
+        </div>
+        <div class="platform-pillars">
+          <div class="platform-pillar" data-unit="grow" onclick="togglePillar(this)">
+            <div class="pillar-action">Marketing</div>
+            <div class="pillar-brand">Digitad</div>
+            <div class="pillar-desc"><strong>Grow top line</strong><br>Leverage digital to acquire more clients and maximize ROI</div>
+            <div class="pillar-tags">
+              <span class="pillar-tag">Web Dev</span>
+              <span class="pillar-tag">Social</span>
+              <span class="pillar-tag">Search / Media</span>
+              <span class="pillar-tag">Data</span>
+            </div>
+            <div class="pillar-detail">
+              <p>Digitad is the engine — 75%+ of group revenue. Strategists use the Brain daily to manage client portfolios. From manual orchestration to AI-augmented delivery.</p>
+            </div>
+          </div>
+          <div class="platform-pillar" data-unit="build" onclick="togglePillar(this)">
+            <div class="pillar-action">AI &amp; Tech</div>
+            <div class="pillar-brand">Genia</div>
+            <div class="pillar-desc"><strong>Improve bottom line</strong><br>Build AI workflows &amp; automation to optimize operational performance</div>
+            <div class="pillar-tags">
+              <span class="pillar-tag">Consulting</span>
+              <span class="pillar-tag">Dev / Apps</span>
+              <span class="pillar-tag">Workflows</span>
+              <span class="pillar-tag">Support</span>
+            </div>
+            <div class="pillar-detail">
+              <p>Genia builds the intelligence layer. Every client engagement simultaneously creates IP that powers Intégral internally. Marketing-focused AI — not broad consulting.</p>
+            </div>
+          </div>
+          <div class="platform-pillar" data-unit="learn" onclick="togglePillar(this)">
+            <div class="pillar-action">Talent</div>
+            <div class="pillar-brand">La Fusée</div>
+            <div class="pillar-desc"><strong>Upskill workforce</strong><br>Internalize core AI &amp; tech skills to boost human performance</div>
+            <div class="pillar-tags">
+              <span class="pillar-tag">Conferences</span>
+              <span class="pillar-tag">Training</span>
+              <span class="pillar-tag">Coaching</span>
+              <span class="pillar-tag">Recruitment</span>
+            </div>
+            <div class="pillar-detail">
+              <p>Companies train with us first. The best ones realize they need implementation — and become Digitad or Genia clients. La Fusée is the most effective top-of-funnel in the market.</p>
+            </div>
+          </div>
+        </div>
+        <div class="brain-bar" onclick="toggleBrainBar()">
+          <div class="brain-bar-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"></path></svg>
+            The Brain
+          </div>
+          <div class="brain-bar-desc">One intelligence layer that compounds across every client, every campaign, every unit.</div>
+          <div class="brain-detail" id="brain-detail">
+            <div class="brain-detail-grid">
+              <div class="brain-detail-col"><h4>Client Data</h4><p>Google Ads, Search Console, Analytics, CRM / HubSpot</p></div>
+              <div class="brain-detail-col"><h4>Operations</h4><p>BambooHR (HR), QuickBooks (Finance), ClickUp (Projects)</p></div>
+              <div class="brain-detail-col"><h4>Knowledge</h4><p>Playbooks, benchmarks, 10 years of campaign data</p></div>
+            </div>
+            <div class="brain-detail-footer">The more data flows in, the smarter every unit becomes.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== VISION 4: Plan → Prove → Scale ====== -->
+  <div class="slide" data-section="2" data-sub="3">
+    <div class="slide-inner" style="max-width:900px;">
+      <span class="section-label">The Cadence</span>
+      <h2>Clarity in 30 days. Proof in 3 months. Scale.</h2>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.25rem;">Every new client follows the same proven process — focused on agility and performance.</p>
+      <div class="pps-track">
+        <div class="pps-phase">
+          <div class="pps-chevron">Plan</div>
+          <div class="pps-subtitle">Clarity in 30 days</div>
+          <div class="pps-body">
+            <p>Kick off on 1–2 lines (e.g., SEO with Digitad, agent pilot with Genia).</p>
+            <p>30-day strategy &amp; playbook delivered: baseline KPIs, owner, hypothesis, risks.</p>
+            <p><strong>Output:</strong> single plan, shared KPIs, Go/No-Go criteria.</p>
+          </div>
+          <div class="pps-timeline">Month 1</div>
+        </div>
+        <div class="pps-phase">
+          <div class="pps-chevron">Prove</div>
+          <div class="pps-subtitle">Proof in 90 days</div>
+          <div class="pps-body">
+            <p>Prove value within 90 days with measurable KPI gains.</p>
+            <p>Monthly Stop / Test / Scale checkpoints.</p>
+            <p><strong>Output:</strong> expansion recommendation (scale current or add a pillar).</p>
+          </div>
+          <div class="pps-timeline">Months 1–3</div>
+        </div>
+        <div class="pps-phase">
+          <div class="pps-chevron">Scale</div>
+          <div class="pps-subtitle">ROI and wider adoption in 12 months</div>
+          <div class="pps-body">
+            <p>Expand across pillars — marketing, AI &amp; tech, talent — orchestrated by a single account owner.</p>
+            <p>Monthly scorecard. Quarterly business review.</p>
+            <p><strong>The flywheel:</strong> every additional pillar compounds data, insight, and results.</p>
+          </div>
+          <div class="pps-timeline">Months 4+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== VISION 5: The Brain — Agentic Pipeline ====== -->
+  <div class="slide" data-section="2" data-sub="4">
+    <div class="slide-inner" style="max-width:960px;">
+      <span class="section-label">The Brain — How Work Gets Done</span>
+      <h2>From workflows to agentic</h2>
+      <div class="pipeline" style="padding-top:55px;">
+        <div class="pipeline-stage">
+          <div class="pipeline-card" data-stage="data" onclick="showPipelineDetail(&#39;data&#39;)">
+            <div class="pipeline-label">Data</div>
+            <div class="pipeline-name">The Foundation</div>
+            <div class="pipeline-sub">Clean, connected, exhaustive</div>
+          </div>
+        </div>
+        <div class="pipeline-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"></path></svg></div>
+        <div class="pipeline-stage" style="position:relative;">
+          <div class="pipeline-human">Humans Direct &amp; Validate</div>
+          <div class="pipeline-card" data-stage="ui" onclick="showPipelineDetail(&#39;ui&#39;)">
+            <div class="pipeline-label">UI</div>
+            <div class="pipeline-name">The Interface</div>
+            <div class="pipeline-sub">Slack, ClickUp, Gmail</div>
+          </div>
+        </div>
+        <div class="pipeline-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"></path></svg></div>
+        <div class="pipeline-stage">
+          <div class="pipeline-card" data-stage="skills" onclick="showPipelineDetail(&#39;skills&#39;)">
+            <div class="pipeline-label">Skills</div>
+            <div class="pipeline-name">The Agents</div>
+            <div class="pipeline-sub">Agentic execution at scale</div>
+          </div>
+        </div>
+        <div class="pipeline-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"></path></svg></div>
+        <div class="pipeline-stage">
+          <div class="pipeline-card" data-stage="production" onclick="showPipelineDetail(&#39;production&#39;)">
+            <div class="pipeline-label">Production</div>
+            <div class="pipeline-name">The Output</div>
+            <div class="pipeline-sub">WordPress, Ads, Dashboards</div>
+          </div>
+        </div>
+        <div class="pipeline-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"></path></svg></div>
+        <div class="pipeline-stage">
+          <div class="pipeline-card" data-stage="results" onclick="showPipelineDetail(&#39;results&#39;)">
+            <div class="pipeline-label">Results &amp; ROI</div>
+            <div class="pipeline-name">The Proof</div>
+            <div class="pipeline-sub">Outcomes, not vanity metrics</div>
+          </div>
+        </div>
+      </div>
+      <div class="pipeline-loop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
+        Every outcome teaches the Brain. The loop compounds.
+      </div>
+      <div id="pipeline-detail-data" class="pipeline-detail-panel">
+        <h4>Data — The Foundation</h4>
+        <p><strong>Client data:</strong> Google Ads, Search Console, Analytics, CRM/HubSpot. <strong>Ops:</strong> BambooHR, QuickBooks, ClickUp. <strong>Knowledge:</strong> 10 years of playbooks, benchmarks, patterns. Garbage in, garbage out — the data audit is the first 30-day action.</p>
+      </div>
+      <div id="pipeline-detail-ui" class="pipeline-detail-panel">
+        <h4>UI — No New Tools</h4>
+        <p>The Brain lives in Slack, ClickUp, Gmail. You @brain and ask: "top keyword opportunities for [client]?", "team capacity next month?", "margin on top 10 SEO accounts?" Zero adoption barrier — just a smarter colleague in the channels you already use.</p>
+      </div>
+      <div id="pipeline-detail-skills" class="pipeline-detail-panel">
+        <h4>Skills — Agentic Execution</h4>
+        <p>Content agent drafts SEO content. Campaign agent builds ad structures. Reporting agent generates dashboards. Project agent manages ClickUp. Onboarding agent pre-populates strategy for new clients. Trained on OUR data, OUR methodologies — not generic AI.</p>
+      </div>
+      <div id="pipeline-detail-production" class="pipeline-detail-panel">
+        <h4>Production — Where Output Meets the World</h4>
+        <p>WordPress, Google Ads, Meta, email platforms, client dashboards. The human validated at the UI stage. Production is execution, not decision-making. Live dashboards replace monthly PDFs. Marginal cost approaches zero.</p>
+      </div>
+      <div id="pipeline-detail-results" class="pipeline-detail-panel">
+        <h4>Results &amp; ROI — The Proof</h4>
+        <p>We measure outcomes: leads generated, revenue influenced, conversion rates, client ROI, cost per outcome. Without this, we can't prove value to $25K+ clients, price on value, or feed the data flywheel. This is non-negotiable.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== VISION 6: What We've Already Done ====== -->
+  <div class="slide" data-section="2" data-sub="5">
+    <div class="slide-inner">
+      <span class="section-label">What We've Already Done</span>
+      <h2>We are not starting from zero</h2>
+      <ul class="check-list">
+        <li class="check-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Launched Genia as dedicated AI business unit (2024)</li>
+        <li class="check-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Hired Chief AI Officer (Maxime Cohen, McGill) + 3 AI devs</li>
+        <li class="check-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Named a Chief of Staff for operational leadership</li>
+        <li class="check-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Restructured comp: $15K/head model rewards efficiency</li>
+        <li class="check-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Lead AI automation specialist inside Digitad</li>
+        <li class="check-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>AI proficiency assessments added to recruitment</li>
+        <li class="check-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Invested in AI tools — Claude, ChatGPT, n8n</li>
+        <li class="check-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Began cleaning and centralizing data</li>
+        <li class="check-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>AI training = 50%+ of La Fusée revenue (from near-zero)</li>
+        <li class="check-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Built Elevate for Air Transat — architecture validated</li>
+      </ul>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;margin-top:0.75rem;">
+        <div class="stat-card" style="padding:0.85rem 0.75rem;">
+          <div class="stat-number" data-count="15" data-suffix="%" style="font-size:1.5rem;">0%</div>
+          <div class="stat-label">AI-related revenue (Genia + La Fusée AI training) as share of group — growing quarter over quarter</div>
+        </div>
+        <div class="stat-card" style="padding:0.85rem 0.75rem;">
+          <div class="stat-number" data-count="125" data-prefix="$" data-suffix="K" style="font-size:1.5rem;">$0K</div>
+          <div class="stat-label">Revenue per employee — up from ~$110K as AI efficiency kicks in across teams</div>
+        </div>
+        <div class="stat-card" style="padding:0.85rem 0.75rem;">
+          <div class="stat-text" style="font-size:1.2rem;">Growing</div>
+          <div class="stat-label">Average spend per client trending up — $15K/head bonus payouts increasing for top performers</div>
+        </div>
+      </div>
+      <p style="font-size:0.72rem;color:var(--text-muted);margin-top:0.5rem;">These are early indicators, not victory. The gap between where we are and where we need to be is what this offsite is about.</p>
+    </div>
+  </div>
+
+  <!-- ====== VISION 7: Where We're Still Lacking ====== -->
+  <div class="slide" data-section="2" data-sub="6" style="">
+    <div class="slide-inner">
+      <span class="section-label">Where We're Still Lacking</span>
+      <h2>Honest assessment of the gaps</h2>
+      <div class="gap-grid">
+        <div class="gap-card">
+          <div class="gap-card-title">No centralized data layer</div>
+          <div class="gap-card-desc">Client data in silos — Google Ads, Search Console, CRM partially filled. The Brain can't exist without clean, connected data.</div>
+        </div>
+        <div class="gap-card">
+          <div class="gap-card-title">Grassroots, not systematic</div>
+          <div class="gap-card-desc">People experimenting with different tools in different ways. Energy but no architecture — 50 individual workflows instead of one connected system.</div>
+        </div>
+        <div class="gap-card">
+          <div class="gap-card-title">Talent composition gap</div>
+          <div class="gap-card-desc">Ratio of critical-thinker-doers to task executors is still wrong. Attrition hasn't been fast enough to reshape the team naturally.</div>
+        </div>
+        <div class="gap-card">
+          <div class="gap-card-title">No outcome measurement</div>
+          <div class="gap-card-desc">We track activity (keywords, content) but not impact (leads, revenue). Without this, we can't prove ROI or price on value.</div>
+        </div>
+        <div class="gap-card">
+          <div class="gap-card-title">GTM still small-client</div>
+          <div class="gap-card-desc">Sales motion, collateral, and channels built for $5K/year engagements — not $25K+ relationships with CMOs.</div>
+        </div>
+        <div class="gap-card">
+          <div class="gap-card-title">EOS not driving transformation</div>
+          <div class="gap-card-desc">Operating rhythm solid for steady-state execution, but no mechanism for a strategic shift of this magnitude.</div>
+        </div>
+      </div>
+      <p style="font-size:0.82rem;font-weight:600;margin-top:0.85rem;color:var(--text-dark);">The vision is clear. The foundation exists. The gaps are known. Now we need to close them.</p>
+    </div>
+  </div>
+  <!-- ====== PLACEHOLDER SLIDES FOR TABS 3–6 ====== -->
+  <!-- ====== THE BRAIN — Interactive Demo ====== -->
+  <div class="slide active" data-section="3" data-sub="0" style="transform: translateX(0px); opacity: 1;">
+    <div class="slide-inner" style="max-width:1060px;padding:0.8rem 2rem;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.3rem;">
+        <div>
+          <span class="section-label">The Brain — Live Demo</span>
+          <h2 style="margin-bottom:0;">See it in action</h2>
+        </div>
+        <p style="font-size:0.55rem;color:var(--text-dim);max-width:200px;text-align:right;line-height:1.3;">Simulated data for demonstration purposes</p>
+      </div>
+      <!-- Scenario selector -->
+      <div class="brain-scenarios">
+        <div class="brain-scenario bs-done bs-active" data-sc="0" onclick="switchScenario(0)">
+          <div class="bs-label">Use Case 1</div>
+          <div class="bs-title">New Client Onboarding</div>
+          <div class="bs-desc">From signed deal to first deliverables</div>
+        </div>
+        <div class="brain-scenario bs-done" data-sc="1" onclick="switchScenario(1)">
+          <div class="bs-label">Use Case 2</div>
+          <div class="bs-title">Campaign Optimization</div>
+          <div class="bs-desc">Brain flags it, expert fixes it</div>
+        </div>
+        <div class="brain-scenario bs-done" data-sc="2" onclick="switchScenario(2)">
+          <div class="bs-label">Use Case 3</div>
+          <div class="bs-title">Proactive Cross-sell</div>
+          <div class="bs-desc">Brain spots it before anyone asks</div>
+        </div>
+        <div class="brain-scenario bs-done" data-sc="3" onclick="switchScenario(3)">
+          <div class="bs-label">Use Case 4</div>
+          <div class="bs-title">Monthly Business Review</div>
+          <div class="bs-desc">Brain runs the numbers for you</div>
+        </div>
+      </div>
+      <!-- Slack interface -->
+      <div class="slack">
+        <div class="slack-side" id="slack-side">
+          <div class="slack-side-title">Intégral Brain</div>
+          <div class="slack-side-section">Channels</div>
+          <div class="slack-ch ch-active" id="sch-0" onclick="switchScenario(0)"><span class="slack-ch-hash">#</span> client-onboarding <span class="slack-ch-dot"></span></div>
+          <div class="slack-ch" id="sch-1" onclick="switchScenario(1)"><span class="slack-ch-hash">#</span> media-campaigns</div>
+          <div class="slack-ch" id="sch-2" onclick="switchScenario(2)"><span class="slack-ch-hash">#</span> brain-alerts</div>
+          <div class="slack-ch" id="sch-3" onclick="switchScenario(3)"><span class="slack-ch-hash">#</span> operations</div>
+          <div class="slack-ch"><span class="slack-ch-hash">#</span> seo-strategy</div>
+          <div class="slack-ch"><span class="slack-ch-hash">#</span> sales-pipeline</div>
+          <div class="slack-side-section">Direct Messages</div>
+          <div class="slack-ch"><span style="opacity:0.5;">B</span> The Brain</div>
+          <div class="slack-ch"><span style="opacity:0.5;">M</span> Marie (SEO)</div>
+          <div class="slack-ch"><span style="opacity:0.5;">J</span> Jean-Simon (Media)</div>
+          <div class="slack-ch"><span style="opacity:0.5;">C</span> Clara (COO)</div>
+        </div>
+        <div class="slack-main">
+          <div class="slack-hdr">
+            <span class="slack-hdr-ch" id="slack-hdr-ch"># client-onboarding</span>
+            <span class="slack-hdr-desc" id="slack-hdr-desc">New client setup &amp; first deliverables</span>
+          </div>
+          <div class="slack-chat" id="slack-chat"><div class="slack-msg"><div class="slack-msg-hd"><div class="slack-av av-system">!</div><span class="slack-msg-who">HubSpot Integration</span><span class="slack-msg-time">10:02 AM</span></div><div class="slack-msg-body"><p><strong>New deal closed: Maison Lavande</strong> — SEO engagement</p><p>$28,000/yr · 12-month contract · Signed by: Eva (Sales)</p><p>Quebec-based DTC skincare brand. Primary objective: organic traffic growth. Currently ranking for 47 branded keywords only. Competitor Attitude outranking them on 200+ terms.</p></div><div class="slack-badges"><span class="sbadge sbadge-hubspot">HubSpot</span><span class="sbadge sbadge-crm">CRM</span></div></div><div class="slack-msg"><div class="slack-msg-hd"><div class="slack-av av-brain">B</div><span class="slack-msg-who">The Brain</span><span class="slack-msg-time">10:03 AM</span></div><div class="slack-msg-body"><p>I've started ingesting Maison Lavande's data. Here's what I have so far:</p><div class="sdata"><div class="sdata-title">Website Analysis</div><div class="sdata-row"><span class="sdata-k">Domain Rating</span><span class="sdata-v warn">28 (Low — needs link building)</span></div><div class="sdata-row"><span class="sdata-k">Core Web Vitals</span><span class="sdata-v warn">LCP 4.2s (needs fixing)</span></div><div class="sdata-row"><span class="sdata-k">Current organic traffic</span><span class="sdata-v">~2,100/mo</span></div><div class="sdata-row"><span class="sdata-k">Top competitor (Attitude)</span><span class="sdata-v">~34,000/mo</span></div></div><div class="sdata"><div class="sdata-title">Keyword Gap vs. Attitude</div><div class="sdata-row"><span class="sdata-k">Terms they rank, you don't</span><span class="sdata-v">247</span></div><div class="sdata-row"><span class="sdata-k">Traffic opportunity</span><span class="sdata-v good">+18,500/mo</span></div><div class="sdata-row"><span class="sdata-k">Top clusters</span><span class="sdata-v">"natural skincare" (8.1K) · "organic face cream" (3.6K)</span></div></div><p>I've identified the top 20 keyword opportunities ranked by impact. Ready for your review.</p></div><div class="slack-badges"><span class="sbadge sbadge-sc">Search Console</span><span class="sbadge sbadge-ahrefs">Ahrefs</span><span class="sbadge sbadge-brain">Brain</span><span class="sconf sconf-high">High confidence ✓</span></div></div><div class="slack-msg"><div class="slack-msg-hd"><div class="slack-av av-brain">B</div><span class="slack-msg-who">The Brain</span><span class="slack-msg-time">10:03 AM</span></div><div class="slack-msg-body"><p>Quick capacity check: <strong>Marie</strong> has 14 active accounts (target: 15 max). She's your strongest DTC strategist. Thomas has 11 but less e-commerce experience.</p><p>Recommendation: assign to Marie. She has bandwidth and the right profile.</p></div><div class="slack-badges"><span class="sbadge sbadge-bamboo">BambooHR</span><span class="sbadge sbadge-clickup">ClickUp</span><span class="sbadge sbadge-brain">Brain</span><span class="sconf sconf-high">High confidence ✓</span></div></div><div class="slack-msg"><div class="slack-msg-hd"><div class="slack-av av-human">M</div><span class="slack-msg-who">Marie Chen</span><span class="slack-msg-role">SEO Strategist</span><span class="slack-msg-time">10:15 AM</span></div><div class="slack-msg-body"><p>Good catch on the keyword gap. But deprioritize "Quebec skincare" — I spoke with the founder, they're expanding nationally and don't want to be pigeonholed.</p><p>Push <strong>"natural skincare routines"</strong> and <strong>"organic face moisturizer"</strong> higher — those align with their Q2 product launch.</p><p>Also: the Core Web Vitals issue is a priority. Flag that for the web team before we start content.</p></div><div class="slack-badges"><span class="sbadge sbadge-human">Human</span></div></div><div class="slack-msg"><div class="slack-msg-hd"><div class="slack-av av-brain">B</div><span class="slack-msg-who">The Brain</span><span class="slack-msg-time">10:16 AM</span></div><div class="slack-msg-body"><p>Updated. Here's the revised priority list:</p><p><span style="color:#10B981">✓</span> Deprioritized "Quebec skincare" cluster<br><span style="color:#10B981">✓</span> Moved "natural skincare routines" to #1 (vol: 5,400, KD: 34)<br><span style="color:#10B981">✓</span> Moved "organic face moisturizer" to #2 (vol: 3,600, KD: 28)<br><span style="color:#F59E0B">⚠</span> Created CWV fix task → assigned to web team</p><p>Ready to generate content briefs for the top 10?</p></div><div class="slack-badges"><span class="sbadge sbadge-brain">Brain</span></div></div><div class="slack-msg"><div class="slack-msg-hd"><div class="slack-av av-human">M</div><span class="slack-msg-who">Marie Chen</span><span class="slack-msg-role">SEO Strategist</span><span class="slack-msg-time">10:18 AM</span></div><div class="slack-msg-body"><p>Yes. Generate briefs. Use the DTC skincare playbook — tone should be educational, not salesy. Include competitor content gaps in each brief.</p></div><div class="slack-badges"><span class="sbadge sbadge-human">Human</span></div></div><div class="slack-msg"><div class="slack-msg-hd"><div class="slack-av av-brain">B</div><span class="slack-msg-who">The Brain</span><span class="slack-msg-time">10:19 AM</span></div><div class="slack-msg-body"><p>Generating 10 content briefs using the DTC Skincare playbook. Each brief includes:</p><p>• Target keyword + supporting cluster<br>• Search intent analysis<br>• Competitor content gaps<br>• Recommended structure<br>• Internal linking opportunities<br>• Publishing schedule (optimized cadence)</p><p><span style="color:#818CF8">⏳ Generating... done.</span></p></div><div class="slack-badges"><span class="sbadge sbadge-brain">Brain</span><span class="sbadge sbadge-agent">Agent</span></div></div><div class="slack-msg"><div class="slack-msg-hd"><div class="slack-av av-int">✓</div><span class="slack-msg-who">ClickUp</span><span class="slack-msg-time">10:20 AM</span></div><div class="slack-msg-body"><p><strong>Project created: "Maison Lavande — SEO"</strong></p><p>📋 10 content tasks created → awaiting Marie's review<br>🔧 1 CWV fix task → assigned to Thomas (Web)<br>📊 90-day strategy doc → auto-generated<br>⏰ First performance report scheduled: April 15</p><p>All tasks have deadlines aligned to the 90-day plan.</p></div><div class="slack-badges"><span class="sbadge sbadge-clickup">ClickUp</span><span class="sbadge sbadge-brain">Brain</span></div></div></div>
+          <div class="slack-input-bar"><div class="slack-input-fake">Message # client-onboarding</div></div>
+        </div>
+      </div>
+      <!-- Player -->
+      <div class="brain-player">
+        <button class="bp-btn" onclick="brainPrev()" title="Previous">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"></path></svg>
+        </button>
+        <button class="bp-btn bp-primary" id="bp-play" onclick="brainTogglePlay()" title="Play/Pause">
+          <svg id="bp-play-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5,3 19,12 5,21"></polygon></svg>
+        </button>
+        <button class="bp-btn" onclick="brainNext()" title="Next">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"></path></svg>
+        </button>
+        <button class="bp-btn" onclick="brainRestart()" title="Restart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+        </button>
+        <span class="bp-progress" id="bp-progress">Message 8 of 12</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== THE BRAIN — Closing Stats ====== -->
+  <div class="slide" data-section="3" data-sub="1">
+    <div class="slide-inner">
+      <span class="section-label">The Brain — Impact</span>
+      <h2>This is what it feels like to work in the augmented model.</h2>
+      <div class="brain-stats">
+        <div class="brain-stat-card">
+          <div class="brain-stat-value">43 min</div>
+          <div class="brain-stat-context">Client onboarding</div>
+          <div class="brain-stat-detail">vs. 6 hours previously. 88% faster.</div>
+        </div>
+        <div class="brain-stat-card">
+          <div class="brain-stat-value">19 min</div>
+          <div class="brain-stat-context">Campaign fix: alert to live</div>
+          <div class="brain-stat-detail">Brain flagged it before the human saw it.</div>
+        </div>
+        <div class="brain-stat-card">
+          <div class="brain-stat-value">47 sec</div>
+          <div class="brain-stat-context">Monthly business review</div>
+          <div class="brain-stat-detail">vs. 3 hours manually. Instant intelligence.</div>
+        </div>
+        <div class="brain-stat-card">
+          <div class="brain-stat-value">Proactive</div>
+          <div class="brain-stat-context">Cross-sell detected</div>
+          <div class="brain-stat-detail">Nobody had to ask. The Brain spotted the pattern.</div>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:1.25rem;">"The Brain doesn't replace Marie, Clara, or Philippe. It makes them 10x more effective. That's the deal."</div>
+    </div>
+  </div>
+  <div class="slide" data-section="4" data-sub="0" style=""><div class="slide-inner" style="text-align:center;color:var(--text-dim);">Tab 4 — Workshop (coming soon)</div></div>
+  <div class="slide" data-section="5" data-sub="0"><div class="slide-inner" style="text-align:center;color:var(--text-dim);">Tab 5 — Next Steps (coming soon)</div></div>
+  <div class="slide" data-section="6" data-sub="0"><div class="slide-inner" style="text-align:center;color:var(--text-dim);">Tab 6 — Tracker (coming soon)</div></div>
+</div>
+
+<!-- ============================================
+     SIDE ARROWS
+     ============================================ -->
+<button class="nav-arrow" id="nav-prev" onclick="prevSlide()">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+</button>
+<button class="nav-arrow" id="nav-next" onclick="nextSlide()">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+</button>
+
+<!-- ============================================
+     BOTTOM NAV — Dots + progress
+     ============================================ -->
+<div class="bottom-nav">
+  <div class="nav-dots" id="nav-dots"><div class="nav-dot active"></div><div class="nav-dot"></div></div>
+  <div class="nav-progress" id="nav-progress">13 / 17</div>
+</div>
+
+<script>
+/* ============================================
+   SLIDE ENGINE
+   ============================================ */
+var allSlides = Array.from(document.querySelectorAll('.slide'));
+var tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+var currentIndex = 0;
+var seen = new Set([0]);
+
+// Build section map
+var sections = {};
+allSlides.forEach(function(s, i) {
+  var sec = s.dataset.section;
+  if (!sections[sec]) sections[sec] = [];
+  sections[sec].push(i);
+});
+
+function goToSlide(index, direction) {
+  if (index < 0 || index >= allSlides.length || index === currentIndex) return;
+  var dir = direction || (index > currentIndex ? 'right' : 'left');
+  var current = allSlides[currentIndex];
+  var next = allSlides[index];
+
+  // Reset ALL slides first — clean slate
+  allSlides.forEach(function(s) {
+    s.classList.remove('active');
+    s.style.transform = '';
+    s.style.opacity = '';
+    s.style.transition = '';
+  });
+
+  // Position next slide off-screen (no transition yet)
+  next.style.transition = 'none';
+  next.style.transform = dir === 'right' ? 'translateX(40px)' : 'translateX(-40px)';
+  next.style.opacity = '0';
+
+  // Force reflow so the position takes effect
+  next.offsetHeight;
+
+  // Now animate both
+  next.style.transition = '';
+  current.style.transform = dir === 'right' ? 'translateX(-40px)' : 'translateX(40px)';
+  current.style.opacity = '0';
+
+  next.classList.add('active');
+  next.style.transform = 'translateX(0)';
+  next.style.opacity = '1';
+
+  // Clean up after transition
+  setTimeout(function() {
+    current.style.transform = '';
+    current.style.opacity = '';
+    current.style.transition = '';
+  }, 400);
+
+  currentIndex = index;
+  seen.add(index);
+  updateUI();
+  animateCountUps(next);
+}
+
+function nextSlide() { goToSlide(currentIndex + 1, 'right'); }
+function prevSlide() { goToSlide(currentIndex - 1, 'left'); }
+
+function goToSection(sec) {
+  var slides = sections[sec];
+  if (slides && slides.length) {
+    var dir = slides[0] > currentIndex ? 'right' : 'left';
+    goToSlide(slides[0], dir);
+  }
+}
+
+/* UI Updates */
+function updateUI() {
+  var slide = allSlides[currentIndex];
+  var sec = slide.dataset.section;
+  var sectionSlides = sections[sec];
+  var subIndex = sectionSlides.indexOf(currentIndex);
+
+  // Tab buttons
+  tabBtns.forEach(function(btn) {
+    btn.classList.toggle('active', btn.dataset.section === sec);
+    // Mark visited sections
+    var btnSec = btn.dataset.section;
+    if (sections[btnSec] && sections[btnSec].some(function(i) { return seen.has(i); })) {
+      btn.classList.add('visited');
+    }
+  });
+
+  // Arrows
+  document.getElementById('nav-prev').classList.toggle('disabled', currentIndex === 0);
+  document.getElementById('nav-next').classList.toggle('disabled', currentIndex === allSlides.length - 1);
+
+  // Progress
+  document.getElementById('nav-progress').textContent = (currentIndex + 1) + ' / ' + allSlides.length;
+
+  // Dots
+  var dotsEl = document.getElementById('nav-dots');
+  dotsEl.innerHTML = '';
+  sectionSlides.forEach(function(si, di) {
+    var dot = document.createElement('div');
+    dot.className = 'nav-dot';
+    if (si === currentIndex) dot.classList.add('active');
+    else if (seen.has(si)) dot.classList.add('seen');
+    dot.onclick = function() { goToSlide(si, si > currentIndex ? 'right' : 'left'); };
+    dotsEl.appendChild(dot);
+  });
+}
+
+/* Tab clicks */
+tabBtns.forEach(function(btn) {
+  btn.addEventListener('click', function() { goToSection(btn.dataset.section); });
+});
+
+/* Keyboard */
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight') nextSlide();
+  else if (e.key === 'ArrowLeft') prevSlide();
+});
+
+/* Count-up */
+function animateCountUps(container) {
+  var numbers = container.querySelectorAll('.stat-number[data-count]');
+  numbers.forEach(function(el) {
+    if (el.dataset.animated) return;
+    el.dataset.animated = '1';
+    var target = parseFloat(el.dataset.count);
+    var suffix = el.dataset.suffix || '';
+    var duration = 900, start = performance.now(), isDecimal = target % 1 !== 0;
+    function update(now) {
+      var p = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (isDecimal ? (target * eased).toFixed(1) : Math.round(target * eased)) + suffix;
+      if (p < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  });
+}
+
+/* Squeeze toggle */
+function toggleSqueezeDetails(el) { el.querySelector('.squeeze-force-body').classList.toggle('open'); }
+
+/* Pipeline detail toggle */
+function showPipelineDetail(stage) {
+  var panels = document.querySelectorAll('.pipeline-detail-panel');
+  var target = document.getElementById('pipeline-detail-' + stage);
+  var wasActive = target.classList.contains('active');
+  panels.forEach(function(p) { p.classList.remove('active'); });
+  if (!wasActive) target.classList.add('active');
+}
+
+/* Platform pillar toggle */
+function togglePillar(el) {
+  var detail = el.querySelector('.pillar-detail');
+  var wasOpen = detail.classList.contains('open');
+  document.querySelectorAll('.pillar-detail').forEach(function(d) { d.classList.remove('open'); });
+  if (!wasOpen) detail.classList.add('open');
+}
+
+/* Brain bar toggle */
+function toggleBrainBar() {
+  document.getElementById('brain-detail').classList.toggle('open');
+}
+
+/* Scenario toggle */
+function toggleScenario(node) {
+  var detail = node.querySelector('.scenario-detail');
+  var wasOpen = detail.classList.contains('open');
+  document.querySelectorAll('.scenario-detail').forEach(function(d) { d.classList.remove('open'); });
+  if (!wasOpen) detail.classList.add('open');
+}
+
+/* ============================================
+   BRAIN DEMO — Scenario Data + Playback
+   ============================================ */
+var BD = {
+  cur: 0, pos: 0, playing: false, timer: null, typingTimer: null,
+  channels: [
+    { name: '# client-onboarding', desc: 'New client setup & first deliverables' },
+    { name: '# media-campaigns', desc: 'Active campaign monitoring & optimization' },
+    { name: '# brain-alerts', desc: 'Proactive intelligence alerts' },
+    { name: '# operations', desc: 'Operational dashboards & reviews' }
+  ],
+  scenarios: [
+    // === SCENARIO 1: New Client Onboarding ===
+    [
+      { t:'system', who:'HubSpot Integration', role:'', time:'10:02 AM', badges:['hubspot','crm'],
+        html:'<p><strong>New deal closed: Maison Lavande</strong> — SEO engagement</p><p>$28,000/yr · 12-month contract · Signed by: Eva (Sales)</p><p>Quebec-based DTC skincare brand. Primary objective: organic traffic growth. Currently ranking for 47 branded keywords only. Competitor Attitude outranking them on 200+ terms.</p>' },
+      { t:'brain', who:'The Brain', role:'', time:'10:03 AM', badges:['sc','ahrefs','brain'], conf:'high',
+        html:'<p>I\'ve started ingesting Maison Lavande\'s data. Here\'s what I have so far:</p><div class="sdata"><div class="sdata-title">Website Analysis</div><div class="sdata-row"><span class="sdata-k">Domain Rating</span><span class="sdata-v warn">28 (Low — needs link building)</span></div><div class="sdata-row"><span class="sdata-k">Core Web Vitals</span><span class="sdata-v warn">LCP 4.2s (needs fixing)</span></div><div class="sdata-row"><span class="sdata-k">Current organic traffic</span><span class="sdata-v">~2,100/mo</span></div><div class="sdata-row"><span class="sdata-k">Top competitor (Attitude)</span><span class="sdata-v">~34,000/mo</span></div></div><div class="sdata"><div class="sdata-title">Keyword Gap vs. Attitude</div><div class="sdata-row"><span class="sdata-k">Terms they rank, you don\'t</span><span class="sdata-v">247</span></div><div class="sdata-row"><span class="sdata-k">Traffic opportunity</span><span class="sdata-v good">+18,500/mo</span></div><div class="sdata-row"><span class="sdata-k">Top clusters</span><span class="sdata-v">"natural skincare" (8.1K) · "organic face cream" (3.6K)</span></div></div><p>I\'ve identified the top 20 keyword opportunities ranked by impact. Ready for your review.</p>' },
+      { t:'brain', who:'The Brain', role:'', time:'10:03 AM', badges:['bamboo','clickup','brain'], conf:'high',
+        html:'<p>Quick capacity check: <strong>Marie</strong> has 14 active accounts (target: 15 max). She\'s your strongest DTC strategist. Thomas has 11 but less e-commerce experience.</p><p>Recommendation: assign to Marie. She has bandwidth and the right profile.</p>' },
+      { t:'human', who:'Marie Chen', role:'SEO Strategist', time:'10:15 AM', badges:['human'],
+        html:'<p>Good catch on the keyword gap. But deprioritize "Quebec skincare" — I spoke with the founder, they\'re expanding nationally and don\'t want to be pigeonholed.</p><p>Push <strong>"natural skincare routines"</strong> and <strong>"organic face moisturizer"</strong> higher — those align with their Q2 product launch.</p><p>Also: the Core Web Vitals issue is a priority. Flag that for the web team before we start content.</p>' },
+      { t:'brain', who:'The Brain', role:'', time:'10:16 AM', badges:['brain'],
+        html:'<p>Updated. Here\'s the revised priority list:</p><p><span style="color:#10B981">✓</span> Deprioritized "Quebec skincare" cluster<br><span style="color:#10B981">✓</span> Moved "natural skincare routines" to #1 (vol: 5,400, KD: 34)<br><span style="color:#10B981">✓</span> Moved "organic face moisturizer" to #2 (vol: 3,600, KD: 28)<br><span style="color:#F59E0B">⚠</span> Created CWV fix task → assigned to web team</p><p>Ready to generate content briefs for the top 10?</p>' },
+      { t:'human', who:'Marie Chen', role:'SEO Strategist', time:'10:18 AM', badges:['human'],
+        html:'<p>Yes. Generate briefs. Use the DTC skincare playbook — tone should be educational, not salesy. Include competitor content gaps in each brief.</p>' },
+      { t:'brain', who:'The Brain', role:'', time:'10:19 AM', badges:['brain','agent'],
+        html:'<p>Generating 10 content briefs using the DTC Skincare playbook. Each brief includes:</p><p>• Target keyword + supporting cluster<br>• Search intent analysis<br>• Competitor content gaps<br>• Recommended structure<br>• Internal linking opportunities<br>• Publishing schedule (optimized cadence)</p><p><span style="color:#818CF8">⏳ Generating... done.</span></p>' },
+      { t:'integration', who:'ClickUp', role:'', time:'10:20 AM', badges:['clickup','brain'],
+        html:'<p><strong>Project created: "Maison Lavande — SEO"</strong></p><p>📋 10 content tasks created → awaiting Marie\'s review<br>🔧 1 CWV fix task → assigned to Thomas (Web)<br>📊 90-day strategy doc → auto-generated<br>⏰ First performance report scheduled: April 15</p><p>All tasks have deadlines aligned to the 90-day plan.</p>' },
+      { t:'human', who:'Marie Chen', role:'SEO Strategist', time:'10:45 AM', badges:['human','clickup'],
+        html:'<p>Reviewed the 10 briefs. <strong>Approved 8 as-is.</strong></p><p>Brief #3 ("best organic moisturizer"): needs a product comparison angle. The client has a hero product launching in March.</p><p>Brief #7 ("natural skincare routine"): too similar to #4. Merge them — go deeper on morning vs. evening routine.</p>' },
+      { t:'brain', who:'The Brain', role:'', time:'10:46 AM', badges:['brain','agent','wp'],
+        html:'<p>Understood.</p><p><span style="color:#10B981">✓</span> Brief #3 revised: product comparison framework added<br><span style="color:#10B981">✓</span> Briefs #4 + #7 merged: comprehensive AM/PM routine guide</p><p>Content Agent producing final drafts for 8 approved briefs. Publishing to WordPress: 2 articles/week starting March 3.</p><div class="sdata"><div class="sdata-title">Timeline to First Results</div><div class="sdata-row"><span class="sdata-k">Initial indexing</span><span class="sdata-v">~2 weeks</span></div><div class="sdata-row"><span class="sdata-k">Ranking movement</span><span class="sdata-v">~6 weeks</span></div><div class="sdata-row"><span class="sdata-k">Traffic impact</span><span class="sdata-v">~8-10 weeks</span></div><div class="sdata-row"><span class="sdata-k">First ROI report</span><span class="sdata-v good">April 15</span></div></div>' },
+      { t:'brain', who:'The Brain', role:'', time:'10:47 AM', badges:['qb','clickup','brain'], conf:'medium',
+        html:'<p><strong>Quick note for the record:</strong></p><div class="sdata"><div class="sdata-title">Account Setup Efficiency</div><div class="sdata-row"><span class="sdata-k">Setup time (total)</span><span class="sdata-v">43 minutes</span></div><div class="sdata-row"><span class="sdata-k">Marie\'s involvement</span><span class="sdata-v">28 min (review + direction)</span></div><div class="sdata-row"><span class="sdata-k">Same task 12 months ago</span><span class="sdata-v">~6 hours</span></div><div class="sdata-row"><span class="sdata-k">Efficiency gain</span><span class="sdata-v good">88%</span></div><div class="sdata-row"><span class="sdata-k">Projected gross margin</span><span class="sdata-v good">72% at $28K/yr</span></div></div>' },
+      { t:'human', who:'Marie Chen', role:'SEO Strategist', time:'10:50 AM', badges:['human'],
+        html:'<p>Love it. Client onboarded in under an hour. First content shipping next week. <strong>That\'s the future.</strong></p><p>Let me know when the CWV fix is done — I don\'t want content going live on a slow site.</p>' }
+    ],
+    // === SCENARIO 2: Campaign Optimization ===
+    [
+      { t:'brain', who:'The Brain', role:'Performance Alert', time:'Wed 9:14 AM', badges:['meta','brain','analytics'], conf:'high',
+        html:'<p><span style="color:#F59E0B">⚠</span> <strong>Campaign underperforming: Croix Bleue — "Spring Health Plans"</strong> (Meta Ads)</p><div class="sdata"><div class="sdata-title">Performance Summary</div><div class="sdata-row"><span class="sdata-k">Running since</span><span class="sdata-v">Feb 10 (13 days) · Budget: $12K/mo</span></div><div class="sdata-row"><span class="sdata-k">CTR</span><span class="sdata-v warn">0.4% (benchmark: 1.1%)</span></div><div class="sdata-row"><span class="sdata-k">CPM</span><span class="sdata-v good">$18.20 (benchmark: $22)</span></div><div class="sdata-row"><span class="sdata-k">CPC</span><span class="sdata-v warn">$4.55 (benchmark: $2.00)</span></div><div class="sdata-row"><span class="sdata-k">Conversions</span><span class="sdata-v warn">12 (target pace: 45)</span></div></div><div class="sdata"><div class="sdata-title">Diagnosis</div><p style="color:#D1D2D3;margin:0;">Impressions are healthy (CPM fine) but audience isn\'t clicking. <strong style="color:#fff">This is a creative problem, not targeting.</strong> "Young Pros 25-34" has 0.9% CTR — near benchmark. "Families 35-44" and "Retirees 55+" dragging average at 0.2% each.</p></div><p>Want me to generate variant creatives for the underperforming segments?</p>' },
+      { t:'human', who:'Jean-Simon', role:'Media Lead', time:'Wed 9:22 AM', badges:['human'],
+        html:'<p>Good catch. I was going to review this tomorrow but glad you flagged it early.</p><p>Agree on the diagnosis — the "Families" creative is too corporate. The "Retirees" one uses generic stock imagery.</p><p>Yes, generate variants. <strong>Families:</strong> real-life family wellness moments, less corporate, more lifestyle. <strong>Retirees:</strong> peace of mind, simplicity, warmer tones.</p><p>Keep the Young Pros hook structure — that\'s working. Adapt messaging, not format.</p>' },
+      { t:'brain', who:'The Brain', role:'', time:'Wed 9:24 AM', badges:['brain','agent','history'],
+        html:'<p>Generating creative variants based on your direction:</p><div class="sdata"><div class="sdata-title">Families 35-44 — 3 variants</div><p style="color:#D1D2D3;margin:0;"><strong style="color:#fff">A:</strong> "Weekend morning, family kitchen" — lifestyle wellness<br><strong style="color:#fff">B:</strong> "Kids at soccer, parent watching" — peace of mind<br><strong style="color:#fff">C:</strong> "Family hiking, Quebec outdoors" — active wellness</p></div><div class="sdata"><div class="sdata-title">Retirees 55+ — 3 variants</div><p style="color:#D1D2D3;margin:0;"><strong style="color:#fff">D:</strong> "Couple in garden, warm light" — warmth & simplicity<br><strong style="color:#fff">E:</strong> "Person reading on porch" — independence & ease<br><strong style="color:#fff">F:</strong> "Grandparent with grandchild" — emotional connection</p></div><p>All variants use the Young Pros hook structure. Ready for review — approve, adjust, or reject each?</p>' },
+      { t:'human', who:'Jean-Simon', role:'Media Lead', time:'Wed 9:31 AM', badges:['human'],
+        html:'<p><strong>Approve A and C</strong> for Families. <strong>Approve D and F</strong> for Retirees.</p><p>Kill B — "scraped knee" feels off for insurance. Kill E — too generic.</p><p>For Variant F, change headline to <strong>"Santé protégée. Moments partagés."</strong> — client prefers French-first for 55+.</p><p>Generate images for the 4 approved and push to production.</p>' },
+      { t:'brain', who:'The Brain', role:'', time:'Wed 9:33 AM', badges:['brain','agent','meta'],
+        html:'<p>Done:</p><p><span style="color:#10B981">✓</span> 4 variants finalized · Variant F headline updated<br><span style="color:#10B981">✓</span> Images generated: 1080×1080 (feed) + 1080×1920 (stories)<br><span style="color:#10B981">✓</span> Ad copy formatted to Meta specs</p><p>Pushing to Meta Ads Manager now:<br>📤 Families: Variants A+C replacing current ($4,200/mo)<br>📤 Retirees: Variants D+F replacing current ($3,600/mo)<br>📤 Young Pros: untouched — performing well</p><p>New ads enter Meta review (~24h). I\'ll send performance comparison in 72 hours.</p>' },
+      { t:'brain', who:'The Brain', role:'Follow-up', time:'Sat 9:00 AM', badges:['meta','brain'], conf:'medium',
+        html:'<p><strong>72-hour performance update: Croix Bleue</strong></p><div class="sdata"><div class="sdata-title">Before vs. After (Wed → Sat)</div><div class="sdata-row"><span class="sdata-k">Families CTR</span><span class="sdata-v good">0.2% → 1.3% (+550%)</span></div><div class="sdata-row"><span class="sdata-k">Families CPC</span><span class="sdata-v good">$9.10 → $1.70</span></div><div class="sdata-row"><span class="sdata-k">Retirees CTR</span><span class="sdata-v good">0.2% → 0.9% (+350%)</span></div><div class="sdata-row"><span class="sdata-k">Retirees CPC</span><span class="sdata-v good">$8.40 → $2.20</span></div><div class="sdata-row"><span class="sdata-k">Campaign overall CTR</span><span class="sdata-v good">0.4% → 1.1% (at benchmark)</span></div><div class="sdata-row"><span class="sdata-k">Projected CPA</span><span class="sdata-v good">$267 → $207 (-22%)</span></div></div><p>The creative refresh worked. Campaign now tracking above target.</p><p><strong>Time from alert to new ads live: 19 minutes.</strong></p>' },
+      { t:'human', who:'Jean-Simon', role:'Media Lead', time:'Sat 9:15 AM', badges:['human'],
+        html:'<p>19 minutes from flag to fix. And the Brain followed up without me asking. <strong>This is how it should work.</strong></p><p>Flag it for the Croix Bleue QBR — they\'ll love seeing this responsiveness.</p>' }
+    ],
+    // === SCENARIO 3: Proactive Cross-sell ===
+    [
+      { t:'brain', who:'The Brain', role:'Proactive Alert', time:'Mon 9:00 AM', badges:['hubspot','qbr','brain'], conf:'high',
+        html:'<p><strong>Cross-sell opportunity detected: Nordik Spa</strong></p><p>Pattern: This client has been asking increasingly complex questions about marketing automation in monthly QBRs. They\'ve outgrown what Digitad SEO alone can deliver.</p><div class="sdata"><div class="sdata-title">Signal Analysis</div><div class="sdata-row"><span class="sdata-k">Account</span><span class="sdata-v">Nordik Spa ($42K/yr Digitad SEO)</span></div><div class="sdata-row"><span class="sdata-k">Client since</span><span class="sdata-v">2023 (3 years, high retention)</span></div><div class="sdata-row"><span class="sdata-k">NPS last survey</span><span class="sdata-v good">9/10</span></div><div class="sdata-row"><span class="sdata-k">QBR questions (last 3 months)</span><span class="sdata-v">"Can we automate email sequences?" · "How do other spas handle booking reminders?" · "We need CRM help"</span></div></div><div class="sdata"><div class="sdata-title">Recommendation</div><div class="sdata-row"><span class="sdata-k">Opportunity</span><span class="sdata-v">Strong Genia candidate</span></div><div class="sdata-row"><span class="sdata-k">Est. engagement</span><span class="sdata-v good">$35-50K automation project</span></div><div class="sdata-row"><span class="sdata-k">Combined value</span><span class="sdata-v good">$77-92K/yr</span></div><div class="sdata-row"><span class="sdata-k">Similar pattern</span><span class="sdata-v">Danone 2023: $289K → $760K multi-service</span></div></div><p>Suggested next step: warm intro from SEO strategist to Genia team, framed around CRM pain point.</p>' },
+      { t:'human', who:'Philippe', role:'SEO Strategist', time:'Mon 9:15 AM', badges:['human'],
+        html:'<p>This is spot on. Nordik has been hinting at this for months. I\'ll bring it up in our QBR next Thursday.</p><p>@Brain can you draft a one-pager I can show them? Position it as "here\'s what we\'re seeing in your data and what we could do about it."</p>' },
+      { t:'brain', who:'The Brain', role:'', time:'Mon 9:17 AM', badges:['brain','agent','drive'],
+        html:'<p>Done. One-pager generated:</p><p><strong>"Nordik Spa — Automation Opportunity Assessment"</strong></p><p>Includes:<br>• 3 quick wins (booking reminders, post-visit nurture, seasonal reactivation)<br>• Estimated ROI: 15-20% increase in repeat bookings<br>• Competitor benchmark: top 3 spas using automation<br>• Genia engagement overview and timeline</p><p>Saved to Google Drive → shared with you and Eva (Sales).</p><p>Want me to also prep Margaux (Genia) with a technical brief on their CRM stack?</p>' },
+      { t:'human', who:'Philippe', role:'SEO Strategist', time:'Mon 9:20 AM', badges:['human'],
+        html:'<p>Yes — loop in Margaux. And cc Eva so sales knows this is coming. This could be our <strong>biggest cross-sell this quarter.</strong></p>' },
+      { t:'brain', who:'The Brain', role:'', time:'Mon 9:21 AM', badges:['brain','clickup','slack'],
+        html:'<p>Done:</p><p><span style="color:#10B981">✓</span> Margaux briefed in #genia-pipeline with technical context (CRM: HubSpot Free, Email: Mailchimp, Booking: Booxi)<br><span style="color:#10B981">✓</span> Eva notified in #sales-pipeline with one-pager + revenue projection<br><span style="color:#10B981">✓</span> QBR agenda updated in ClickUp with automation discussion point</p><p>This is the <strong>Learn → Grow → Build loop</strong>: Nordik learned about AI at a La Fusée conference, grew with Digitad, and now they\'re ready to build with Genia.</p>' }
+    ],
+    // === SCENARIO 4: Monthly Business Review ===
+    [
+      { t:'human', who:'Clara Dutrevis', role:'COO', time:'Tue 8:30 AM', badges:['human'],
+        html:'<p>@Brain I need the monthly business snapshot for the L10 this morning. Revenue, margins, team capacity, and anything flagged.</p>' },
+      { t:'brain', who:'The Brain', role:'', time:'Tue 8:31 AM', badges:['qb','bamboo','clickup','brain'], conf:'high',
+        html:'<p><strong>February snapshot:</strong></p><div class="sdata"><div class="sdata-title">Revenue & Margins (QuickBooks)</div><div class="sdata-row"><span class="sdata-k">Group revenue MTD</span><span class="sdata-v warn">$742K (target: $810K)</span></div><div class="sdata-row"><span class="sdata-k">Digitad</span><span class="sdata-v warn">$582K — 92% of target</span></div><div class="sdata-row"><span class="sdata-k">Genia</span><span class="sdata-v good">$89K — 111% of target</span></div><div class="sdata-row"><span class="sdata-k">La Fusée</span><span class="sdata-v good">$71K — 104% of target</span></div><div class="sdata-row"><span class="sdata-k">Group EBITDA</span><span class="sdata-v warn">14.2% (target: 16%)</span></div><div class="sdata-row"><span class="sdata-k">Cash position</span><span class="sdata-v">$1.62M</span></div><div class="sdata-row"><span class="sdata-k">AR > 60 days</span><span class="sdata-v warn">$127K (3 accounts)</span></div></div><div class="sdata"><div class="sdata-title">Team & Capacity (BambooHR)</div><div class="sdata-row"><span class="sdata-k">Headcount</span><span class="sdata-v">68 (2 departures, 1 new hire)</span></div><div class="sdata-row"><span class="sdata-k">Avg accounts/strategist</span><span class="sdata-v">13.2 (target: ≤15)</span></div><div class="sdata-row"><span class="sdata-k">Thomas</span><span class="sdata-v bad">17 accounts — overloaded</span></div><div class="sdata-row"><span class="sdata-k">eNPS (last pulse)</span><span class="sdata-v good">38 (+3 from last month)</span></div></div><div class="sdata"><div class="sdata-title">Flags</div><p style="color:#D1D2D3;margin:0;"><span style="color:#F59E0B">1.</span> Digitad margin compression: Bioderma + CCM at 31% margin (target: 45%). Cause: scope creep. Suggest: QBR repricing.<br><span style="color:#F59E0B">2.</span> Thomas at 17 accounts — redistribute 2 to Marie (she has capacity) or pause until Head of Growth hire.<br><span style="color:#F59E0B">3.</span> AR aging: Nordik Spa ($42K), Montoni ($38K), UQAM ($47K) past 60 days. Suggest: Inès sends reminders today.</p></div><p>Shall I generate the EOS scorecard from this data?</p>' },
+      { t:'human', who:'Clara', role:'COO', time:'Tue 8:35 AM', badges:['human'],
+        html:'<p>Yes, generate the scorecard.</p><p>On the flags:<br><strong>1.</strong> Schedule Bioderma and CCM repricing for next QBR. Pull their actual hours vs. contract — I need the data before the conversation.<br><strong>2.</strong> Move 2 of Thomas\'s smallest accounts to Marie. Which 2 do you recommend?<br><strong>3.</strong> Yes on the AR reminders. Tell Inès.</p>' },
+      { t:'brain', who:'The Brain', role:'', time:'Tue 8:36 AM', badges:['qb','bamboo','clickup','brain'],
+        html:'<p>All done:</p><p><span style="color:#10B981">✓</span> <strong>EOS scorecard generated</strong> → saved to shared drive<br>📊 Bioderma: 47h delivered vs. 32 contracted (+47% overservicing)<br>📊 CCM: 38h vs. 28 (+36%). Reports ready for QBR.</p><p><span style="color:#10B981">✓</span> <strong>Recommended transfers:</strong><br>• "Econofitness" → Marie (smallest, straightforward SEO, she has gym industry exp)<br>• "Patience Fruit" → Marie (low complexity, stable recurring)<br>Thomas drops to 15, Marie goes to 12. Both healthy.<br>ClickUp reassignment drafted → awaiting your confirm.</p><p><span style="color:#10B981">✓</span> Inès notified in #finance with the 3 overdue accounts + follow-up templates.</p><div class="sdata"><div class="sdata-title">Efficiency</div><div class="sdata-row"><span class="sdata-k">This snapshot</span><span class="sdata-v good">47 seconds</span></div><div class="sdata-row"><span class="sdata-k">Same report last month (manual)</span><span class="sdata-v">~3 hours</span></div></div>' },
+      { t:'human', who:'Clara', role:'COO', time:'Tue 8:38 AM', badges:['human'],
+        html:'<p>Confirmed on the account transfers.</p><p><strong>3 hours to 47 seconds.</strong> That\'s the transformation right there. Heading into the L10 with everything I need.</p>' }
+    ]
+  ]
+};
+
+function renderMsg(m) {
+  var avClass = m.t === 'brain' ? 'av-brain' : m.t === 'human' ? 'av-human' : m.t === 'system' ? 'av-system' : 'av-int';
+  var avLetter = m.t === 'brain' ? 'B' : m.t === 'system' ? '!' : m.t === 'integration' ? '✓' : m.who.charAt(0);
+  var h = '<div class="slack-msg"><div class="slack-msg-hd">';
+  h += '<div class="slack-av ' + avClass + '">' + avLetter + '</div>';
+  h += '<span class="slack-msg-who">' + m.who + '</span>';
+  if (m.role) h += '<span class="slack-msg-role">' + m.role + '</span>';
+  h += '<span class="slack-msg-time">' + m.time + '</span></div>';
+  h += '<div class="slack-msg-body">' + m.html + '</div>';
+  h += '<div class="slack-badges">';
+  (m.badges || []).forEach(function(b) { h += '<span class="sbadge sbadge-' + b + '">' + badgeLabel(b) + '</span>'; });
+  if (m.conf === 'high') h += '<span class="sconf sconf-high">High confidence ✓</span>';
+  if (m.conf === 'medium') h += '<span class="sconf sconf-med">Medium — will refine</span>';
+  h += '</div></div>';
+  return h;
+}
+
+function badgeLabel(b) {
+  var map = { hubspot:'HubSpot', crm:'CRM', google:'Google Ads', sc:'Search Console', ahrefs:'Ahrefs', bamboo:'BambooHR', qb:'QuickBooks', clickup:'ClickUp', wp:'WordPress', brain:'Brain', human:'Human', meta:'Meta Ads', agent:'Agent', slack:'Slack', drive:'Google Drive', analytics:'Analytics', history:'Campaign History', qbr:'QBR Notes' };
+  return map[b] || b;
+}
+
+function showTyping() {
+  var chat = document.getElementById('slack-chat');
+  var el = document.createElement('div');
+  el.id = 'typing-ind';
+  el.innerHTML = '<div class="slack-typing"><div class="typing-dots"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div><span class="typing-lbl">Brain is typing...</span></div>';
+  chat.appendChild(el);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function hideTyping() { var el = document.getElementById('typing-ind'); if (el) el.remove(); }
+
+function brainShowMsg() {
+  var msgs = BD.scenarios[BD.cur];
+  if (BD.pos >= msgs.length) { brainStop(); return; }
+  var m = msgs[BD.pos];
+  var chat = document.getElementById('slack-chat');
+  hideTyping();
+  if (m.t === 'brain' && BD.pos > 0) {
+    showTyping();
+    BD.typingTimer = setTimeout(function() {
+      hideTyping();
+      chat.innerHTML += renderMsg(m);
+      chat.scrollTop = chat.scrollHeight;
+      BD.pos++;
+      updateBP();
+      if (BD.playing) BD.timer = setTimeout(brainShowMsg, 2500);
+    }, 1200);
+  } else {
+    chat.innerHTML += renderMsg(m);
+    chat.scrollTop = chat.scrollHeight;
+    BD.pos++;
+    updateBP();
+    if (BD.playing) BD.timer = setTimeout(brainShowMsg, 2500);
+  }
+}
+
+function brainNext() {
+  clearTimeout(BD.timer); clearTimeout(BD.typingTimer); hideTyping();
+  var msgs = BD.scenarios[BD.cur];
+  if (BD.pos < msgs.length) {
+    var chat = document.getElementById('slack-chat');
+    chat.innerHTML += renderMsg(msgs[BD.pos]);
+    chat.scrollTop = chat.scrollHeight;
+    BD.pos++;
+    updateBP();
+    if (BD.pos >= msgs.length) markScenarioDone();
+  }
+}
+
+function brainPrev() {
+  clearTimeout(BD.timer); clearTimeout(BD.typingTimer); hideTyping();
+  if (BD.pos > 0) {
+    BD.pos--;
+    var chat = document.getElementById('slack-chat');
+    var rendered = chat.querySelectorAll('.slack-msg');
+    if (rendered.length > 0) rendered[rendered.length - 1].remove();
+    updateBP();
+  }
+}
+
+function brainTogglePlay() {
+  if (BD.playing) { brainStop(); } else { brainPlay(); }
+}
+
+function brainPlay() {
+  BD.playing = true;
+  document.getElementById('bp-play-icon').innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+  brainShowMsg();
+}
+
+function brainStop() {
+  BD.playing = false;
+  clearTimeout(BD.timer); clearTimeout(BD.typingTimer);
+  document.getElementById('bp-play-icon').innerHTML = '<polygon points="5,3 19,12 5,21"/>';
+  if (BD.pos >= BD.scenarios[BD.cur].length) markScenarioDone();
+}
+
+function brainRestart() {
+  clearTimeout(BD.timer); clearTimeout(BD.typingTimer); hideTyping();
+  BD.pos = 0; BD.playing = false;
+  document.getElementById('slack-chat').innerHTML = '';
+  document.getElementById('bp-play-icon').innerHTML = '<polygon points="5,3 19,12 5,21"/>';
+  updateBP();
+}
+
+function switchScenario(idx) {
+  clearTimeout(BD.timer); clearTimeout(BD.typingTimer); hideTyping();
+  BD.cur = idx; BD.pos = 0; BD.playing = false;
+  document.getElementById('slack-chat').innerHTML = '';
+  document.getElementById('bp-play-icon').innerHTML = '<polygon points="5,3 19,12 5,21"/>';
+  // Update scenario cards
+  document.querySelectorAll('.brain-scenario').forEach(function(el, i) {
+    el.classList.toggle('bs-active', i === idx);
+  });
+  // Update sidebar channels
+  for (var i = 0; i < 4; i++) {
+    var ch = document.getElementById('sch-' + i);
+    if (ch) ch.classList.toggle('ch-active', i === idx);
+  }
+  // Update header
+  document.getElementById('slack-hdr-ch').textContent = BD.channels[idx].name;
+  document.getElementById('slack-hdr-desc').textContent = BD.channels[idx].desc;
+  document.querySelector('.slack-input-fake').textContent = 'Message ' + BD.channels[idx].name;
+  updateBP();
+}
+
+function markScenarioDone() {
+  var cards = document.querySelectorAll('.brain-scenario');
+  if (cards[BD.cur]) cards[BD.cur].classList.add('bs-done');
+}
+
+function updateBP() {
+  var total = BD.scenarios[BD.cur].length;
+  document.getElementById('bp-progress').textContent = 'Message ' + BD.pos + ' of ' + total;
+}
+
+/* Init */
+updateUI();
+updateBP();
+</script>
+
+
+
+</body></html>
